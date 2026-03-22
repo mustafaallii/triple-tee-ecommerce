@@ -1,0 +1,2372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triple Tee — Dress Sharp. Live Bold.</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --O: #ff8c00;
+        --Od: #e07000;
+        --D: #1a1a1a;
+        --D2: #232323;
+        --D3: #2e2e2e;
+        --W: #ffffff;
+        --F: #f3f3f3;
+        --G: #888;
+        --Gn: #00a550;
+        --R: #e31837;
+        --B: #146eb4;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--F);
+        color: var(--D);
+        overflow-x: hidden;
+      }
+
+      /* TOP BAR */
+      .tb {
+        background: var(--D2);
+        padding: 6px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: #ccc;
+      }
+      .tb a {
+        color: #ccc;
+        text-decoration: none;
+        margin-left: 14px;
+      }
+      .tb a:hover {
+        color: var(--O);
+      }
+      .tb select {
+        background: transparent;
+        border: 1px solid #555;
+        color: #fff;
+        padding: 2px 6px;
+        font-size: 11px;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        margin-left: 12px;
+      }
+      .tb select option {
+        background: var(--D);
+      }
+
+      /* MAIN NAV */
+      .nav {
+        background: var(--D);
+        padding: 10px 24px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .logo img {
+        height: 44px;
+        width: auto;
+        object-fit: contain;
+      }
+      .logo-text {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 34px;
+        color: var(--O);
+        letter-spacing: 3px;
+        line-height: 1;
+      }
+      .logo-text em {
+        color: var(--W);
+        font-style: normal;
+      }
+      .searchbox {
+        flex: 1;
+        display: flex;
+        max-width: 680px;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .searchbox select {
+        padding: 0 10px;
+        background: #ddd;
+        border: none;
+        font-size: 12px;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        min-width: 80px;
+      }
+      .searchbox input {
+        flex: 1;
+        padding: 11px 14px;
+        border: none;
+        font-size: 13px;
+        font-family: "Poppins", sans-serif;
+        outline: none;
+      }
+      .searchbox button {
+        background: var(--O);
+        border: none;
+        padding: 0 20px;
+        font-size: 20px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .searchbox button:hover {
+        background: var(--Od);
+      }
+      .navr {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+      }
+      .ni {
+        display: flex;
+        flex-direction: column;
+        color: var(--W);
+        font-size: 12px;
+        padding: 5px 9px;
+        border: 1px solid transparent;
+        border-radius: 2px;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        line-height: 1.5;
+      }
+      .ni:hover {
+        border-color: var(--W);
+      }
+      .ni small {
+        color: #bbb;
+        font-size: 11px;
+      }
+      .ni b {
+        font-size: 13px;
+      }
+      .cartni {
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+      }
+      .cartni .cc {
+        color: var(--O);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      /* SUB NAV */
+      .sn {
+        background: var(--D3);
+        display: flex;
+        overflow-x: auto;
+        padding: 0 14px;
+      }
+      .sn::-webkit-scrollbar {
+        display: none;
+      }
+      .sn a {
+        color: var(--W);
+        font-size: 13px;
+        text-decoration: none;
+        padding: 10px 14px;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+        display: block;
+        transition: all 0.2s;
+      }
+      .sn a:hover,
+      .sn a.on {
+        color: var(--O);
+        border-bottom-color: var(--O);
+      }
+
+      /* ===== HERO SLIDER ===== */
+      .hero-slider {
+        position: relative;
+        overflow: hidden;
+        height: 400px;
+        background: var(--D);
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+        display: flex;
+        align-items: center;
+      }
+      .slide.active {
+        opacity: 1;
+        z-index: 2;
+      }
+      .slide-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+      }
+      .slide-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          rgba(0, 0, 0, 0.85) 0%,
+          rgba(0, 0, 0, 0.4) 50%,
+          rgba(0, 0, 0, 0.1) 100%
+        );
+      }
+      .slide1 .slide-bg {
+        background: linear-gradient(
+          135deg,
+          #0f0f0f 0%,
+          #2d1200 50%,
+          #1a1a1a 100%
+        );
+      }
+      .slide2 .slide-bg {
+        background: linear-gradient(
+          135deg,
+          #001a0f 0%,
+          #003d1a 50%,
+          #001a0f 100%
+        );
+      }
+      .slide3 .slide-bg {
+        background: linear-gradient(
+          135deg,
+          #0a0020 0%,
+          #200050 50%,
+          #0a0020 100%
+        );
+      }
+      .slide-content {
+        position: relative;
+        z-index: 3;
+        padding: 0 60px;
+        max-width: 600px;
+      }
+      .slide-tag {
+        display: inline-block;
+        background: var(--O);
+        color: #000;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        margin-bottom: 16px;
+      }
+      .slide-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(48px, 6vw, 80px);
+        color: var(--W);
+        line-height: 0.95;
+        letter-spacing: 2px;
+        margin-bottom: 14px;
+      }
+      .slide-title span {
+        color: var(--O);
+      }
+      .slide-sub {
+        font-size: 14px;
+        color: #ddd;
+        margin-bottom: 24px;
+        line-height: 1.7;
+        font-weight: 300;
+      }
+      .slide-btns {
+        display: flex;
+        gap: 12px;
+      }
+      .sbtn-p {
+        padding: 12px 28px;
+        background: var(--O);
+        color: #000;
+        font-size: 13px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        font-family: "Poppins", sans-serif;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.2s;
+        text-transform: uppercase;
+      }
+      .sbtn-p:hover {
+        background: var(--Od);
+      }
+      .sbtn-s {
+        padding: 12px 28px;
+        background: transparent;
+        color: var(--W);
+        font-size: 13px;
+        font-weight: 700;
+        border: 2px solid var(--W);
+        cursor: pointer;
+        font-family: "Poppins", sans-serif;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.2s;
+        text-transform: uppercase;
+      }
+      .sbtn-s:hover {
+        background: var(--W);
+        color: #000;
+      }
+      .slide-emoji {
+        position: absolute;
+        right: 80px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 160px;
+        opacity: 0.15;
+        z-index: 2;
+      }
+
+      /* SLIDER ARROWS */
+      .slider-prev,
+      .slider-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.5);
+        color: var(--W);
+        border: none;
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+        border-radius: 2px;
+      }
+      .slider-prev {
+        left: 12px;
+      }
+      .slider-next {
+        right: 12px;
+      }
+      .slider-prev:hover,
+      .slider-next:hover {
+        background: var(--O);
+        color: #000;
+      }
+
+      /* SLIDER DOTS */
+      .slider-dots {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 10;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .dot.on {
+        background: var(--O);
+      }
+
+      /* PROMO STRIP */
+      .ps {
+        background: var(--O);
+        padding: 10px 24px;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      .ps-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #000;
+      }
+
+      /* AMAZON-STYLE CATEGORY BOXES */
+      .catboxes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        padding: 16px 24px;
+      }
+      .catbox {
+        background: var(--W);
+        padding: 16px;
+        border-radius: 3px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+      }
+      .catbox h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--D);
+      }
+      .catbox-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .catbox-item {
+        cursor: pointer;
+        text-align: center;
+      }
+      .catbox-item img {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 2px;
+        margin-bottom: 4px;
+        transition: opacity 0.2s;
+      }
+      .catbox-item:hover img {
+        opacity: 0.85;
+      }
+      .catbox-item span {
+        font-size: 11px;
+        color: var(--D);
+        display: block;
+      }
+      .catbox-link {
+        display: block;
+        margin-top: 12px;
+        font-size: 13px;
+        color: var(--B);
+        text-decoration: none;
+      }
+      .catbox-link:hover {
+        color: var(--O);
+        text-decoration: underline;
+      }
+
+      /* DEALS SECTION */
+      .deals-wrap {
+        background: var(--W);
+        padding: 16px 24px;
+        margin: 0 24px 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+        border-radius: 3px;
+      }
+      .deals-hd {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        border-bottom: 2px solid var(--O);
+        padding-bottom: 12px;
+      }
+      .deals-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        color: var(--R);
+        letter-spacing: 1px;
+      }
+      .timer {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+      }
+      .tbox {
+        background: var(--D);
+        color: var(--W);
+        padding: 4px 9px;
+        font-weight: 700;
+        font-size: 14px;
+        border-radius: 2px;
+        min-width: 34px;
+        text-align: center;
+      }
+      .tsep {
+        font-weight: 700;
+        font-size: 16px;
+      }
+
+      /* PRODUCT GRID */
+      .pgrid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+      .pc {
+        background: var(--W);
+        border: 1px solid #e5e5e5;
+        border-radius: 3px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        transition:
+          box-shadow 0.2s,
+          transform 0.2s;
+      }
+      .pc:hover {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.13);
+        transform: translateY(-2px);
+      }
+      .pc:hover .qadd {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .pbadge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 3;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 8px;
+        text-transform: uppercase;
+        border-radius: 2px;
+      }
+      .bs {
+        background: var(--R);
+        color: #fff;
+      }
+      .bn {
+        background: var(--Gn);
+        color: #fff;
+      }
+      .bh {
+        background: var(--O);
+        color: #000;
+      }
+      .bb {
+        background: var(--B);
+        color: #fff;
+      }
+      .wheart {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 3;
+        background: var(--W);
+        border: 1px solid #ddd;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .pc:hover .wheart {
+        opacity: 1;
+      }
+      .wheart:hover {
+        background: var(--O);
+      }
+      .pimg {
+        width: 100%;
+        aspect-ratio: 1;
+        background: var(--F);
+        overflow: hidden;
+        position: relative;
+      }
+      .pimg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .pc:hover .pimg img {
+        transform: scale(1.06);
+      }
+      .qadd {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--O);
+        border: none;
+        padding: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(100%);
+        transition: all 0.3s;
+        text-transform: uppercase;
+      }
+      .pbody {
+        padding: 10px;
+      }
+      .pbrand {
+        font-size: 10px;
+        color: var(--G);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 2px;
+      }
+      .pname {
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+        margin-bottom: 5px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        height: 37px;
+      }
+      .prat {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 5px;
+      }
+      .stars {
+        color: var(--O);
+        font-size: 11px;
+      }
+      .rc {
+        font-size: 10px;
+        color: var(--G);
+      }
+      .ppr {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .pnow {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .pold {
+        font-size: 11px;
+        color: var(--G);
+        text-decoration: line-through;
+      }
+      .psave {
+        font-size: 10px;
+        color: var(--R);
+        font-weight: 700;
+        background: #fff0f0;
+        padding: 1px 5px;
+        border-radius: 2px;
+      }
+      .pdel {
+        font-size: 10px;
+        color: var(--Gn);
+        margin-top: 4px;
+        font-weight: 500;
+      }
+
+      /* SECTION BOX */
+      .sec-box {
+        background: var(--W);
+        padding: 16px 24px;
+        margin: 0 24px 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+        border-radius: 3px;
+      }
+      .sec-hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        border-bottom: 2px solid var(--O);
+        padding-bottom: 12px;
+      }
+      .sec-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 24px;
+        letter-spacing: 1px;
+        color: var(--D);
+      }
+      .sec-link {
+        color: var(--B);
+        font-size: 13px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .sec-link:hover {
+        color: var(--O);
+        text-decoration: underline;
+      }
+
+      /* BANNER ROW */
+      .banrow {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+        padding: 0 24px;
+        margin-bottom: 16px;
+      }
+      .ban {
+        border-radius: 3px;
+        overflow: hidden;
+        min-height: 180px;
+        display: flex;
+        align-items: flex-end;
+        padding: 18px;
+        cursor: pointer;
+        position: relative;
+        text-decoration: none;
+      }
+      .ban img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .ban:hover img {
+        transform: scale(1.05);
+      }
+      .ban::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.82) 0%,
+          rgba(0, 0, 0, 0.2) 60%,
+          transparent 100%
+        );
+      }
+      .ban-c {
+        position: relative;
+        z-index: 2;
+      }
+      .ban-tag {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--O);
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .ban-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 22px;
+        color: var(--W);
+        letter-spacing: 1px;
+        margin-bottom: 3px;
+      }
+      .ban-sub {
+        font-size: 12px;
+        color: #ddd;
+      }
+      .ban-btn {
+        display: inline-block;
+        margin-top: 8px;
+        background: var(--O);
+        color: #000;
+        padding: 6px 16px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .ban:hover .ban-btn {
+        background: var(--Od);
+      }
+
+      /* TRENDING DARK */
+      .trending {
+        background: var(--D);
+        padding: 20px 24px;
+        margin: 0 24px 16px;
+        border-radius: 3px;
+      }
+      .trending .sec-title {
+        color: var(--W);
+      }
+      .trending .sec-link {
+        color: var(--O);
+      }
+      .trgrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .trcard {
+        background: var(--D2);
+        border: 1px solid var(--D3);
+        border-radius: 3px;
+        padding: 14px;
+        display: flex;
+        gap: 12px;
+        cursor: pointer;
+        transition: border-color 0.2s;
+      }
+      .trcard:hover {
+        border-color: var(--O);
+      }
+      .tr-rank {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 38px;
+        color: var(--O);
+        min-width: 30px;
+        line-height: 1;
+      }
+      .tr-img {
+        width: 60px;
+        height: 60px;
+        background: var(--D3);
+        overflow: hidden;
+        flex-shrink: 0;
+        border-radius: 2px;
+      }
+      .tr-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .tr-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--W);
+        margin-bottom: 4px;
+      }
+      .tr-price {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--O);
+      }
+      .tr-sold {
+        font-size: 11px;
+        color: var(--G);
+      }
+
+      /* REVIEWS */
+      .revgrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .revcard {
+        border: 1px solid #eee;
+        padding: 18px;
+        border-radius: 3px;
+        background: var(--W);
+      }
+      .revstars {
+        color: var(--O);
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      .revtext {
+        font-size: 13px;
+        color: #555;
+        font-style: italic;
+        line-height: 1.6;
+        margin-bottom: 12px;
+      }
+      .revauth {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .revav {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--O);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #000;
+        flex-shrink: 0;
+      }
+      .revname {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .revloc {
+        font-size: 11px;
+        color: var(--G);
+      }
+
+      /* NEWSLETTER */
+      .nl {
+        background: linear-gradient(135deg, var(--D) 0%, #2d1200 100%);
+        padding: 48px 24px;
+        text-align: center;
+      }
+      .nl h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 40px;
+        color: var(--W);
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+      }
+      .nl h2 span {
+        color: var(--O);
+      }
+      .nl p {
+        font-size: 14px;
+        color: #aaa;
+        margin-bottom: 24px;
+      }
+      .nlform {
+        display: flex;
+        max-width: 460px;
+        margin: 0 auto;
+      }
+      .nlform input {
+        flex: 1;
+        padding: 13px 16px;
+        border: none;
+        font-family: "Poppins", sans-serif;
+        font-size: 13px;
+        outline: none;
+      }
+      .nlform button {
+        padding: 13px 22px;
+        background: var(--O);
+        border: none;
+        color: #000;
+        font-weight: 700;
+        font-size: 12px;
+        font-family: "Poppins", sans-serif;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .nlform button:hover {
+        background: var(--Od);
+      }
+
+      /* ABOUT */
+      .about-sec {
+        background: var(--W);
+        padding: 40px 48px;
+        margin: 0 24px 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+        border-radius: 3px;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .about-label {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--O);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .about-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 36px;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+      }
+      .about-text {
+        font-size: 14px;
+        color: #555;
+        line-height: 1.9;
+        margin-bottom: 14px;
+      }
+      .about-stats {
+        display: flex;
+        gap: 28px;
+        padding: 20px 0;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+        margin: 20px 0;
+      }
+      .astat strong {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 34px;
+        color: var(--O);
+        display: block;
+      }
+      .astat span {
+        font-size: 10px;
+        color: var(--G);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .about-box {
+        background: var(--F);
+        padding: 24px;
+        border-left: 4px solid var(--O);
+        border-radius: 2px;
+      }
+      .about-box h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 20px;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+      }
+      .apoint {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 14px;
+      }
+      .apoint-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .apoint-t strong {
+        font-size: 13px;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .apoint-t span {
+        font-size: 12px;
+        color: #666;
+      }
+
+      /* CONTACT */
+      .contact-sec {
+        background: var(--D);
+        padding: 40px 48px;
+        margin: 0 24px 16px;
+        border-radius: 3px;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+      }
+      .contact-box h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 20px;
+        color: var(--O);
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+      }
+      .contact-box p,
+      .contact-box a {
+        font-size: 13px;
+        color: #888;
+        line-height: 2.1;
+        text-decoration: none;
+        display: block;
+      }
+      .contact-box a:hover {
+        color: var(--O);
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--D);
+      }
+      .ft {
+        background: var(--D2);
+        padding: 10px 24px;
+        text-align: center;
+      }
+      .ft a {
+        color: #ccc;
+        font-size: 12px;
+        text-decoration: none;
+      }
+      .ft a:hover {
+        color: var(--O);
+      }
+      .fgrid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+        gap: 40px;
+        padding: 32px 48px 24px;
+      }
+      .fbrand .flogo {
+        margin-bottom: 10px;
+      }
+      .fbrand .flogo img {
+        height: 44px;
+        width: auto;
+        object-fit: contain;
+      }
+      .fbrand p {
+        font-size: 13px;
+        color: #777;
+        line-height: 1.8;
+        margin-bottom: 14px;
+      }
+      .fcontact {
+        font-size: 12px;
+        color: #666;
+        line-height: 2.2;
+      }
+      .fcontact a {
+        color: #888;
+        text-decoration: none;
+      }
+      .fcontact a:hover {
+        color: var(--O);
+      }
+      .fcol h4 {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--W);
+        margin-bottom: 14px;
+      }
+      .fcol ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .fcol ul a {
+        font-size: 13px;
+        color: #666;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .fcol ul a:hover {
+        color: var(--O);
+      }
+      .social {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .soc-btn {
+        width: 34px;
+        height: 34px;
+        background: var(--D3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 3px;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .soc-btn:hover {
+        background: var(--O);
+      }
+      .fbot {
+        border-top: 1px solid #2a2a2a;
+        padding: 16px 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .fbot p {
+        font-size: 12px;
+        color: #555;
+      }
+      .paybadges {
+        display: flex;
+        gap: 7px;
+      }
+      .pb {
+        background: var(--D2);
+        border: 1px solid #333;
+        padding: 4px 10px;
+        font-size: 11px;
+        color: #666;
+        border-radius: 2px;
+      }
+
+      /* TOAST & BACK TOP */
+      .toast {
+        position: fixed;
+        bottom: 26px;
+        right: 26px;
+        background: var(--D);
+        color: var(--W);
+        padding: 13px 20px;
+        font-size: 13px;
+        border-left: 4px solid var(--O);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+        transform: translateY(80px);
+        opacity: 0;
+        transition: all 0.35s;
+        z-index: 9999;
+        border-radius: 2px;
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .backtop {
+        position: fixed;
+        bottom: 76px;
+        right: 26px;
+        background: var(--O);
+        color: #000;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.3s;
+        z-index: 998;
+        border: none;
+      }
+      .backtop.show {
+        opacity: 1;
+      }
+      .backtop:hover {
+        background: var(--Od);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOP BAR -->
+    <div class="tb">
+      <div>
+        📍 Deliver to
+        <strong style="color: #fff">Nairobi, Kenya</strong> &nbsp;|&nbsp;
+        <a href="tel:+254721501036">📞 +254 721 501 036</a>
+      </div>
+      <div>
+        <a href="#">Track Order</a>
+        <a href="#">Sell on Triple Tee</a>
+        <a href="#">Help</a>
+        <select onchange="setCur(this.value)">
+          <option value="KES">🇰🇪 KSh</option>
+          <option value="USD">🇺🇸 USD</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- MAIN NAV -->
+    <nav class="nav">
+      <a href="index.html" class="logo">
+        <img
+          src="images/logo.jpg"
+          alt="Triple Tee"
+          onerror="
+            this.style.display = 'none';
+            this.nextElementSibling.style.display = 'block';
+          "
+        />
+        <span class="logo-text" style="display: none">Triple<em>Tee</em></span>
+      </a>
+      <div class="searchbox">
+        <select>
+          <option>All</option>
+          <option>Shirts</option>
+          <option>Trousers</option>
+          <option>Shoes</option>
+          <option>Jackets</option>
+        </select>
+        <input
+          type="text"
+          id="searchQ"
+          placeholder="Search Triple Tee..."
+          onkeypress="if (event.key === 'Enter') goSearch();"
+        />
+        <button onclick="goSearch()">🔍</button>
+      </div>
+      <div class="navr">
+        <a href="login.html" class="ni"
+          ><small>Hello, Sign in</small><b>Account & Lists ▾</b></a
+        >
+        <a href="#" class="ni"><small>Returns</small><b>& Orders</b></a>
+        <a href="cart.html" class="ni cartni"
+          ><span>🛒</span><span class="cc" id="cc">0</span><b>Cart</b></a
+        >
+      </div>
+    </nav>
+
+    <!-- SUB NAV -->
+    <div class="sn">
+      <a href="products.html" class="on">☰ All</a>
+      <a href="#deals">Today's Deals</a>
+      <a href="products.html?cat=shirts">Shirts</a>
+      <a href="products.html?cat=trousers">Trousers</a>
+      <a href="products.html?cat=shoes">Shoes</a>
+      <a href="products.html?cat=jackets">Jackets</a>
+      <a href="products.html?cat=sale">Sale Items</a>
+      <a href="products.html?cat=new">New Arrivals</a>
+      <a href="products.html?cat=best">Best Sellers</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <!-- ===== HERO SLIDER ===== -->
+    <div class="hero-slider" id="heroSlider">
+      <!-- SLIDE 1 -->
+      <div class="slide slide1 active">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="slide-tag">🔥 New Season — Spring 2025</div>
+          <h1 class="slide-title">Dress Sharp.<br /><span>Live Bold.</span></h1>
+          <p class="slide-sub">
+            Premium men's fashion delivered to your door in Nairobi. Style that
+            speaks before you do.
+          </p>
+          <div class="slide-btns">
+            <a href="products.html" class="sbtn-p">Shop Now</a>
+            <a href="#deals" class="sbtn-s">Today's Deals</a>
+          </div>
+        </div>
+        <div class="slide-emoji">👔</div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="slide slide2">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="slide-tag">🔥 Up to 40% Off</div>
+          <h1 class="slide-title">Footwear<br /><span>Sale!</span></h1>
+          <p class="slide-sub">
+            Sneakers, Loafers, Derby Shoes & Chelsea Boots. Premium quality at
+            unbeatable prices.
+          </p>
+          <div class="slide-btns">
+            <a href="products.html?cat=shoes" class="sbtn-p">Shop Shoes</a>
+            <a href="products.html?cat=sale" class="sbtn-s">All Sale Items</a>
+          </div>
+        </div>
+        <div class="slide-emoji">👟</div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="slide slide3">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="slide-tag">✨ Just Dropped</div>
+          <h1 class="slide-title">New<br /><span>Arrivals</span></h1>
+          <p class="slide-sub">
+            Fresh jackets, shirts and trousers just landed. Be the first to wear
+            the latest Triple Tee collection.
+          </p>
+          <div class="slide-btns">
+            <a href="products.html?cat=new" class="sbtn-p">Shop New</a>
+            <a href="products.html?cat=jackets" class="sbtn-s">Jackets</a>
+          </div>
+        </div>
+        <div class="slide-emoji">🧥</div>
+      </div>
+
+      <!-- ARROWS -->
+      <button class="slider-prev" onclick="moveSlide(-1)">&#8249;</button>
+      <button class="slider-next" onclick="moveSlide(1)">&#8250;</button>
+
+      <!-- DOTS -->
+      <div class="slider-dots">
+        <div class="dot on" onclick="goSlide(0)"></div>
+        <div class="dot" onclick="goSlide(1)"></div>
+        <div class="dot" onclick="goSlide(2)"></div>
+      </div>
+    </div>
+
+    <!-- PROMO STRIP -->
+    <div class="ps">
+      <div class="ps-item"><span>🚚</span> Free delivery above KSh 2,000</div>
+      <div class="ps-item"><span>🔄</span> 30-day easy returns</div>
+      <div class="ps-item"><span>✅</span> 100% authentic products</div>
+      <div class="ps-item"><span>📱</span> M-Pesa & Card accepted</div>
+      <div class="ps-item"><span>🛡️</span> Secure checkout</div>
+    </div>
+
+    <!-- ===== AMAZON-STYLE CATEGORY BOXES ===== -->
+    <div class="catboxes">
+      <!-- BOX 1: Shirts -->
+      <div class="catbox">
+        <h3>Top Shirts for Men</h3>
+        <div class="catbox-grid">
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=shirts'"
+          >
+            <img src="images/shirt1.jpg" alt="Oxford Shirt" />
+            <span>Oxford Shirt</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=shirts'"
+          >
+            <img src="images/shirt2.jpg" alt="Polo Shirt" />
+            <span>Polo Shirt</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=shirts'"
+          >
+            <img src="images/shirt3.jpg" alt="Linen Shirt" />
+            <span>Linen Shirt</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=shirts'"
+          >
+            <img src="images/shirt6.jpg" alt="Dress Shirt" />
+            <span>Dress Shirt</span>
+          </div>
+        </div>
+        <a href="products.html?cat=shirts" class="catbox-link"
+          >Explore all shirts →</a
+        >
+      </div>
+
+      <!-- BOX 2: Trousers -->
+      <div class="catbox">
+        <h3>Trousers & Jeans</h3>
+        <div class="catbox-grid">
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=trousers'"
+          >
+            <img src="images/trouser1.jpg" alt="Chinos" />
+            <span>Chinos</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=trousers'"
+          >
+            <img src="images/trouser4.jpg" alt="Slim Jeans" />
+            <span>Slim Jeans</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=trousers'"
+          >
+            <img src="images/trouser3.jpg" alt="Formal" />
+            <span>Formal</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=trousers'"
+          >
+            <img src="images/trouser2.jpg" alt="Cargo" />
+            <span>Cargo</span>
+          </div>
+        </div>
+        <a href="products.html?cat=trousers" class="catbox-link"
+          >Explore all trousers →</a
+        >
+      </div>
+
+      <!-- BOX 3: Shoes -->
+      <div class="catbox">
+        <h3>Footwear Sale</h3>
+        <div class="catbox-grid">
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=shoes'"
+          >
+            <img src="images/shoe1.jpg" alt="Derby" />
+            <span>Derby Shoes</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=shoes'"
+          >
+            <img src="images/shoe2.jpg" alt="Sneakers" />
+            <span>Sneakers</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=shoes'"
+          >
+            <img src="images/shoe3.jpg" alt="Loafers" />
+            <span>Loafers</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=shoes'"
+          >
+            <img src="images/shoe5.jpg" alt="Boots" />
+            <span>Chelsea Boots</span>
+          </div>
+        </div>
+        <a href="products.html?cat=shoes" class="catbox-link"
+          >Explore all shoes →</a
+        >
+      </div>
+
+      <!-- BOX 4: Jackets -->
+      <div class="catbox">
+        <h3>Jackets & Outerwear</h3>
+        <div class="catbox-grid">
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=jackets'"
+          >
+            <img src="images/jacket1.jpg" alt="Bomber" />
+            <span>Bomber</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=jackets'"
+          >
+            <img src="images/jacket2.jpg" alt="Denim" />
+            <span>Denim</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=jackets'"
+          >
+            <img src="images/jacket3.jpg" alt="Varsity" />
+            <span>Varsity</span>
+          </div>
+          <div
+            class="catbox-item"
+            onclick="window.location.href = 'products.html?cat=jackets'"
+          >
+            <img src="images/jacket4.jpg" alt="Windbreaker" />
+            <span>Windbreaker</span>
+          </div>
+        </div>
+        <a href="products.html?cat=jackets" class="catbox-link"
+          >Explore all jackets →</a
+        >
+      </div>
+    </div>
+
+    <!-- DEALS OF THE DAY -->
+    <div class="deals-wrap" id="deals">
+      <div class="deals-hd">
+        <span class="deals-title">⚡ Deals of the Day</span>
+        <div class="timer">
+          <span style="color: var(--G)">Ends in:</span>
+          <div class="tbox" id="th">05</div>
+          <span class="tsep">:</span>
+          <div class="tbox" id="tm">32</div>
+          <span class="tsep">:</span>
+          <div class="tbox" id="ts">00</div>
+        </div>
+        <a
+          href="products.html?cat=sale"
+          class="sec-link"
+          style="margin-left: auto"
+          >See all deals →</a
+        >
+      </div>
+      <div class="pgrid" id="dealsGrid"></div>
+    </div>
+
+    <!-- BANNER ROW -->
+    <div class="banrow">
+      <a href="products.html?cat=shirts" class="ban">
+        <img src="images/banner1.jpg" alt="Shirts" />
+        <div class="ban-c">
+          <div class="ban-tag">New Arrivals</div>
+          <div class="ban-title">FRESH SHIRTS</div>
+          <div class="ban-sub">Cotton, Linen & Oxford</div>
+          <span class="ban-btn">Shop Now</span>
+        </div>
+      </a>
+      <a href="products.html?cat=shoes" class="ban">
+        <img src="images/banner2.jpg" alt="Shoes" />
+        <div class="ban-c">
+          <div class="ban-tag">Up to 40% Off</div>
+          <div class="ban-title">FOOTWEAR SALE</div>
+          <div class="ban-sub">Sneakers, Loafers & Boots</div>
+          <span class="ban-btn">Shop Now</span>
+        </div>
+      </a>
+      <a href="products.html?cat=jackets" class="ban">
+        <img src="images/banner3.jpg" alt="Jackets" />
+        <div class="ban-c">
+          <div class="ban-tag">Limited Stock</div>
+          <div class="ban-title">JACKET SEASON</div>
+          <div class="ban-sub">Stay sharp, stay warm</div>
+          <span class="ban-btn">Shop Now</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- BEST SELLERS -->
+    <div class="sec-box">
+      <div class="sec-hd">
+        <span class="sec-title">🏆 Best Sellers</span
+        ><a href="products.html?cat=best" class="sec-link">View all →</a>
+      </div>
+      <div class="pgrid" id="bestGrid"></div>
+    </div>
+
+    <!-- TRENDING -->
+    <div class="trending">
+      <div class="sec-hd" style="border-bottom-color: var(--O)">
+        <span class="sec-title">📈 Trending Now</span
+        ><a href="products.html" class="sec-link">See all →</a>
+      </div>
+      <div class="trgrid" id="trendGrid"></div>
+    </div>
+
+    <!-- NEW ARRIVALS -->
+    <div class="sec-box">
+      <div class="sec-hd">
+        <span class="sec-title">✨ New Arrivals</span
+        ><a href="products.html?cat=new" class="sec-link">View all →</a>
+      </div>
+      <div class="pgrid" id="newGrid"></div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="sec-box">
+      <div class="sec-hd">
+        <span class="sec-title">💬 Customer Reviews</span>
+      </div>
+      <div class="revgrid">
+        <div class="revcard">
+          <div class="revstars">★★★★★</div>
+          <p class="revtext">
+            "Ordered Monday, delivered Tuesday in Nairobi. Quality is exactly as
+            shown!"
+          </p>
+          <div class="revauth">
+            <div class="revav">JM</div>
+            <div>
+              <div class="revname">James Mwangi</div>
+              <div class="revloc">Nairobi · Verified</div>
+            </div>
+          </div>
+        </div>
+        <div class="revcard">
+          <div class="revstars">★★★★★</div>
+          <p class="revtext">
+            "Triple Tee is my go-to store. Trousers fit perfectly and price is
+            unbeatable!"
+          </p>
+          <div class="revauth">
+            <div class="revav">AO</div>
+            <div>
+              <div class="revname">Alex Omondi</div>
+              <div class="revloc">Kisumu · Verified</div>
+            </div>
+          </div>
+        </div>
+        <div class="revcard">
+          <div class="revstars">★★★★☆</div>
+          <p class="revtext">
+            "Great selection. Love the jacket. Fast delivery and easy returns."
+          </p>
+          <div class="revauth">
+            <div class="revav">BK</div>
+            <div>
+              <div class="revname">Brian Kamau</div>
+              <div class="revloc">Nakuru · Verified</div>
+            </div>
+          </div>
+        </div>
+        <div class="revcard">
+          <div class="revstars">★★★★★</div>
+          <p class="revtext">
+            "Paid via M-Pesa, very easy. Sneakers are amazing! Everyone asks
+            where I got them."
+          </p>
+          <div class="revauth">
+            <div class="revav">DM</div>
+            <div>
+              <div class="revname">David Mutua</div>
+              <div class="revloc">Mombasa · Verified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="nl">
+      <h2>Join <span>Triple Tee</span> Insiders</h2>
+      <p>
+        Get exclusive deals, early access to new drops & style tips. No spam,
+        ever.
+      </p>
+      <div class="nlform">
+        <input
+          type="email"
+          id="nlEmail"
+          placeholder="Enter your email address"
+        />
+        <button onclick="subNL()">Subscribe</button>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="about-sec" id="about">
+      <div class="about-grid">
+        <div>
+          <div class="about-label">Our Story</div>
+          <h2 class="about-title">About Triple Tee</h2>
+          <p class="about-text">
+            Founded by <strong>Mustafa Ali Haji</strong> in Nairobi, Triple Tee
+            was built on a simple belief — every man deserves to look sharp
+            without breaking the bank.
+          </p>
+          <p class="about-text">
+            From everyday shirts to sharp occasion wear, Triple Tee has
+            everything a modern Kenyan man needs to dress with confidence.
+          </p>
+          <div class="about-stats">
+            <div class="astat">
+              <strong>2019</strong><span>Est. Nairobi</span>
+            </div>
+            <div class="astat"><strong>12K+</strong><span>Customers</span></div>
+            <div class="astat">
+              <strong>2,500+</strong><span>Products</span>
+            </div>
+            <div class="astat"><strong>4.8★</strong><span>Rating</span></div>
+          </div>
+        </div>
+        <div class="about-box">
+          <h3>Why Shop With Us?</h3>
+          <div class="apoint">
+            <div class="apoint-icon">🚚</div>
+            <div class="apoint-t">
+              <strong>Fast Nairobi Delivery</strong
+              ><span
+                >Same-day for orders before 12PM · Free above KSh 2,000</span
+              >
+            </div>
+          </div>
+          <div class="apoint">
+            <div class="apoint-icon">📱</div>
+            <div class="apoint-t">
+              <strong>M-Pesa & Card Payments</strong
+              ><span>Pay via M-Pesa, Visa, Mastercard or Cash on Delivery</span>
+            </div>
+          </div>
+          <div class="apoint">
+            <div class="apoint-icon">✅</div>
+            <div class="apoint-t">
+              <strong>100% Authentic Products</strong
+              ><span>Every item quality-checked before shipping</span>
+            </div>
+          </div>
+          <div class="apoint">
+            <div class="apoint-icon">🔄</div>
+            <div class="apoint-t">
+              <strong>30-Day Easy Returns</strong
+              ><span>Not happy? Return within 30 days, no questions asked</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-sec" id="contact">
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3>📍 Find Us</h3>
+          <p>
+            Triple Tee Online Store<br />Tom Mboya Street, Shop 14<br />Nairobi
+            CBD, 00100<br />Nairobi, Kenya
+          </p>
+        </div>
+        <div class="contact-box">
+          <h3>📞 Contact Us</h3>
+          <a href="tel:+254721501036">📞 +254 721 501 036</a>
+          <a href="https://wa.me/254721501036">💬 WhatsApp: +254 721 501 036</a>
+          <a href="mailto:mustafaalihajji43@gmail.com"
+            >✉️ mustafaalihajji43@gmail.com</a
+          >
+          <p style="margin-top: 6px">Mon–Sat: 8AM – 8PM EAT</p>
+        </div>
+        <div class="contact-box">
+          <h3>⚡ Quick Links</h3>
+          <a href="products.html">→ Shop Men's Wear</a>
+          <a href="products.html?cat=sale">→ Sale Items</a>
+          <a href="cart.html">→ View Cart</a>
+          <a href="login.html">→ My Account</a>
+          <a href="#">→ Track My Order</a>
+          <a href="#">→ Returns & Refunds</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="ft"><a href="#top">↑ Back to top</a></div>
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="flogo">
+            <img src="images/logo.jpg" alt="Triple Tee" />
+          </div>
+          <p>
+            Premium men's fashion, delivered fast across Kenya. Founded by
+            Mustafa Ali Haji in Nairobi, 2019.
+          </p>
+          <div class="fcontact">
+            <span>📍 Tom Mboya St, Nairobi CBD</span><br />
+            <a href="tel:+254721501036">📞 +254 721 501 036</a><br />
+            <a href="mailto:mustafaalihajji43@gmail.com"
+              >✉️ mustafaalihajji43@gmail.com</a
+            >
+          </div>
+          <div class="social">
+            <a href="#" class="soc-btn">📘</a>
+            <a href="#" class="soc-btn">📷</a>
+            <a href="#" class="soc-btn">🐦</a>
+            <a href="#" class="soc-btn">▶️</a>
+          </div>
+        </div>
+        <div class="fcol">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="products.html?cat=new">New Arrivals</a></li>
+            <li><a href="products.html?cat=best">Best Sellers</a></li>
+            <li><a href="products.html?cat=sale">Sale Items</a></li>
+            <li><a href="products.html?cat=shirts">Shirts</a></li>
+            <li><a href="products.html?cat=trousers">Trousers</a></li>
+            <li><a href="products.html?cat=shoes">Shoes</a></li>
+            <li><a href="products.html?cat=jackets">Jackets</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">Track Your Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="login.html">Register</a></li>
+            <li><a href="cart.html">My Cart</a></li>
+            <li><a href="#">My Orders</a></li>
+            <li><a href="#">My Wishlist</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Triple Tee</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbot">
+        <p>
+          © 2025 Triple Tee Online Store · Founded by Mustafa Ali Haji ·
+          Nairobi, Kenya · All rights reserved.
+        </p>
+        <div class="paybadges">
+          <span class="pb">M-Pesa</span><span class="pb">Visa</span
+          ><span class="pb">Mastercard</span
+          ><span class="pb">Cash on Delivery</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <button
+      class="backtop"
+      id="bt"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      ↑
+    </button>
+
+    <script>
+      const P = [
+        {
+          id: 1,
+          name: "Classic Oxford Shirt",
+          brand: "TripleTee Basics",
+          price: 2800,
+          old: null,
+          img: "images/shirt1.jpg",
+          badge: "Best",
+          stars: 4.8,
+          rev: 234,
+          cat: "shirts",
+        },
+        {
+          id: 2,
+          name: "Slim Fit Chinos",
+          brand: "Urban Edge",
+          price: 3200,
+          old: 4500,
+          img: "images/trouser1.jpg",
+          badge: "Sale",
+          stars: 4.6,
+          rev: 187,
+          cat: "trousers",
+        },
+        {
+          id: 3,
+          name: "Leather Derby Shoes",
+          brand: "StepUp Co.",
+          price: 5500,
+          old: null,
+          img: "images/shoe1.jpg",
+          badge: "Hot",
+          stars: 4.9,
+          rev: 312,
+          cat: "shoes",
+        },
+        {
+          id: 4,
+          name: "Bomber Jacket",
+          brand: "StreetKing",
+          price: 6800,
+          old: 9200,
+          img: "images/jacket1.jpg",
+          badge: "Sale",
+          stars: 4.7,
+          rev: 156,
+          cat: "jackets",
+        },
+        {
+          id: 5,
+          name: "Polo Shirt - Navy",
+          brand: "TripleTee Basics",
+          price: 1900,
+          old: null,
+          img: "images/shirt2.jpg",
+          badge: "New",
+          stars: 4.5,
+          rev: 98,
+          cat: "shirts",
+        },
+        {
+          id: 6,
+          name: "Cargo Trousers",
+          brand: "Urban Edge",
+          price: 3800,
+          old: null,
+          img: "images/trouser2.jpg",
+          badge: "New",
+          stars: 4.4,
+          rev: 74,
+          cat: "trousers",
+        },
+        {
+          id: 7,
+          name: "White Sneakers",
+          brand: "StepUp Co.",
+          price: 4200,
+          old: 5800,
+          img: "images/shoe2.jpg",
+          badge: "Sale",
+          stars: 4.8,
+          rev: 445,
+          cat: "shoes",
+        },
+        {
+          id: 8,
+          name: "Denim Jacket",
+          brand: "StreetKing",
+          price: 5200,
+          old: null,
+          img: "images/jacket2.jpg",
+          badge: "Hot",
+          stars: 4.6,
+          rev: 201,
+          cat: "jackets",
+        },
+        {
+          id: 9,
+          name: "Linen Shirt",
+          brand: "TripleTee Basics",
+          price: 2400,
+          old: null,
+          img: "images/shirt3.jpg",
+          badge: "Best",
+          stars: 4.7,
+          rev: 167,
+          cat: "shirts",
+        },
+        {
+          id: 10,
+          name: "Formal Trousers",
+          brand: "SharpDress",
+          price: 4100,
+          old: null,
+          img: "images/trouser3.jpg",
+          badge: "Best",
+          stars: 4.9,
+          rev: 289,
+          cat: "trousers",
+        },
+        {
+          id: 11,
+          name: "Loafers - Brown",
+          brand: "StepUp Co.",
+          price: 4800,
+          old: 6200,
+          img: "images/shoe3.jpg",
+          badge: "Sale",
+          stars: 4.5,
+          rev: 132,
+          cat: "shoes",
+        },
+        {
+          id: 12,
+          name: "Varsity Jacket",
+          brand: "StreetKing",
+          price: 7500,
+          old: null,
+          img: "images/jacket3.jpg",
+          badge: "New",
+          stars: 4.8,
+          rev: 88,
+          cat: "jackets",
+        },
+        {
+          id: 13,
+          name: "Striped T-Shirt",
+          brand: "TripleTee Basics",
+          price: 1500,
+          old: null,
+          img: "images/shirt4.jpg",
+          badge: null,
+          stars: 4.3,
+          rev: 56,
+          cat: "shirts",
+        },
+        {
+          id: 14,
+          name: "Slim Jeans - Black",
+          brand: "DenimKing",
+          price: 3600,
+          old: 4800,
+          img: "images/trouser4.jpg",
+          badge: "Sale",
+          stars: 4.7,
+          rev: 321,
+          cat: "trousers",
+        },
+        {
+          id: 15,
+          name: "Canvas Sneakers",
+          brand: "StepUp Co.",
+          price: 3100,
+          old: null,
+          img: "images/shoe4.jpg",
+          badge: "New",
+          stars: 4.4,
+          rev: 143,
+          cat: "shoes",
+        },
+        {
+          id: 16,
+          name: "Graphic Tee",
+          brand: "StreetKing",
+          price: 1200,
+          old: null,
+          img: "images/shirt5.jpg",
+          badge: "Hot",
+          stars: 4.2,
+          rev: 212,
+          cat: "shirts",
+        },
+        {
+          id: 17,
+          name: "Dress Shirt - Blue",
+          brand: "SharpDress",
+          price: 3300,
+          old: null,
+          img: "images/shirt6.jpg",
+          badge: "Best",
+          stars: 4.8,
+          rev: 178,
+          cat: "shirts",
+        },
+        {
+          id: 18,
+          name: "Sweatpants",
+          brand: "Urban Edge",
+          price: 2600,
+          old: 3400,
+          img: "images/trouser5.jpg",
+          badge: "Sale",
+          stars: 4.3,
+          rev: 94,
+          cat: "trousers",
+        },
+        {
+          id: 19,
+          name: "Chelsea Boots",
+          brand: "StepUp Co.",
+          price: 7200,
+          old: null,
+          img: "images/shoe5.jpg",
+          badge: "Best",
+          stars: 4.9,
+          rev: 267,
+          cat: "shoes",
+        },
+        {
+          id: 20,
+          name: "Windbreaker Jacket",
+          brand: "StreetKing",
+          price: 8900,
+          old: 11500,
+          img: "images/jacket4.jpg",
+          badge: "Sale",
+          stars: 4.7,
+          rev: 145,
+          cat: "jackets",
+        },
+        {
+          id: 21,
+          name: "Roll-up Chinos",
+          brand: "SharpDress",
+          price: 2900,
+          old: null,
+          img: "images/trouser6.jpg",
+          badge: "New",
+          stars: 4.5,
+          rev: 63,
+          cat: "trousers",
+        },
+        {
+          id: 22,
+          name: "Suede Loafers",
+          brand: "StepUp Co.",
+          price: 5800,
+          old: 7500,
+          img: "images/shoe6.jpg",
+          badge: "Sale",
+          stars: 4.6,
+          rev: 89,
+          cat: "shoes",
+        },
+        {
+          id: 23,
+          name: "Block Henley Shirt",
+          brand: "TripleTee Basics",
+          price: 2100,
+          old: null,
+          img: "images/shirt7.jpg",
+          badge: "New",
+          stars: 4.4,
+          rev: 44,
+          cat: "shirts",
+        },
+        {
+          id: 24,
+          name: "Quilted Jacket",
+          brand: "StreetKing",
+          price: 9500,
+          old: 12000,
+          img: "images/jacket5.jpg",
+          badge: "Sale",
+          stars: 4.8,
+          rev: 112,
+          cat: "jackets",
+        },
+      ];
+
+      let cur = "KES",
+        cart = [];
+
+      // CURRENCY
+      function setCur(v) {
+        cur = v;
+        renderAll();
+      }
+      function fmt(k) {
+        return cur === "USD"
+          ? "$" + (k * 0.0077).toFixed(2)
+          : "KSh " + k.toLocaleString();
+      }
+
+      // CART
+      function loadCart() {
+        try {
+          cart = JSON.parse(localStorage.getItem("ttCart")) || [];
+        } catch (e) {
+          cart = [];
+        }
+        updCart();
+      }
+      function saveCart() {
+        localStorage.setItem("ttCart", JSON.stringify(cart));
+        updCart();
+      }
+      function updCart() {
+        document.getElementById("cc").textContent = cart.reduce(
+          (a, i) => a + i.qty,
+          0,
+        );
+      }
+      function addToCart(id) {
+        const p = P.find((x) => x.id === id);
+        if (!p) return;
+        const e = cart.find((x) => x.id === id);
+        if (e) e.qty++;
+        else cart.push({ ...p, qty: 1 });
+        saveCart();
+        toast("✓ " + p.name + " added to cart!");
+      }
+
+      // TOAST
+      function toast(m) {
+        const t = document.getElementById("toast");
+        t.textContent = m;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      // SEARCH
+      function goSearch() {
+        const q = document.getElementById("searchQ").value.trim();
+        if (q)
+          window.location.href = "products.html?q=" + encodeURIComponent(q);
+      }
+
+      // NEWSLETTER
+      function subNL() {
+        const v = document.getElementById("nlEmail").value;
+        if (!v || !/\S+@\S+/.test(v)) {
+          toast("⚠️ Enter a valid email!");
+          return;
+        }
+        toast("🎉 Subscribed! Welcome to Triple Tee Insiders!");
+        document.getElementById("nlEmail").value = "";
+      }
+
+      // PRODUCT CARD
+      function card(p) {
+        const d = p.old ? Math.round((1 - p.price / p.old) * 100) : null;
+        const bc =
+          { Best: "bb", Sale: "bs", New: "bn", Hot: "bh" }[p.badge] || "";
+        return `<div class="pc" onclick="window.location.href='product-detail.html?id=${p.id}'">
+    ${p.badge ? `<div class="pbadge ${bc}">${p.badge}</div>` : ""}
+    <button class="wheart" onclick="event.stopPropagation();toast('❤️ Saved!')">♡</button>
+    <div class="pimg"><img src="${p.img}" alt="${p.name}" loading="lazy"/>
+    <button class="qadd" onclick="event.stopPropagation();addToCart(${p.id})">+ Add to Cart</button></div>
+    <div class="pbody">
+      <div class="pbrand">${p.brand}</div>
+      <div class="pname">${p.name}</div>
+      <div class="prat"><span class="stars">${"★".repeat(Math.floor(p.stars))}${"☆".repeat(5 - Math.floor(p.stars))}</span><span class="rc">(${p.rev})</span></div>
+      <div class="ppr"><span class="pnow">${fmt(p.price)}</span>${p.old ? `<span class="pold">${fmt(p.old)}</span><span class="psave">-${d}%</span>` : ""}</div>
+      <div class="pdel">✓ Free delivery above KSh 2,000</div>
+    </div></div>`;
+      }
+
+      // RENDER GRIDS
+      function renderAll() {
+        document.getElementById("dealsGrid").innerHTML = P.filter((p) => p.old)
+          .slice(0, 5)
+          .map(card)
+          .join("");
+        document.getElementById("bestGrid").innerHTML = [...P]
+          .sort((a, b) => b.rev - a.rev)
+          .slice(0, 5)
+          .map(card)
+          .join("");
+        document.getElementById("newGrid").innerHTML = P.filter(
+          (p) => p.badge === "New",
+        )
+          .slice(0, 5)
+          .map(card)
+          .join("");
+        document.getElementById("trendGrid").innerHTML = [...P]
+          .sort((a, b) => b.rev - a.rev)
+          .slice(0, 4)
+          .map(
+            (p, i) => `
+    <div class="trcard" onclick="window.location.href='product-detail.html?id=${p.id}'">
+      <div class="tr-rank">${String(i + 1).padStart(2, "0")}</div>
+      <div class="tr-img"><img src="${p.img}" alt="${p.name}" loading="lazy"/></div>
+      <div><div class="tr-name">${p.name}</div><div class="tr-price">${fmt(p.price)}</div><div class="tr-sold">${p.rev} sold this week</div></div>
+    </div>`,
+          )
+          .join("");
+      }
+
+      // ===== HERO SLIDER =====
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".slide");
+      const dots = document.querySelectorAll(".dot");
+      let autoSlide;
+
+      function showSlide(n) {
+        slides.forEach((s) => s.classList.remove("active"));
+        dots.forEach((d) => d.classList.remove("on"));
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].classList.add("active");
+        dots[currentSlide].classList.add("on");
+      }
+      function moveSlide(dir) {
+        showSlide(currentSlide + dir);
+        resetAuto();
+      }
+      function goSlide(n) {
+        showSlide(n);
+        resetAuto();
+      }
+      function resetAuto() {
+        clearInterval(autoSlide);
+        autoSlide = setInterval(() => showSlide(currentSlide + 1), 4000);
+      }
+
+      // Start auto-sliding
+      autoSlide = setInterval(() => showSlide(currentSlide + 1), 4000);
+
+      // COUNTDOWN TIMER
+      let secs = 5 * 3600 + 32 * 60;
+      setInterval(() => {
+        secs = Math.max(0, secs - 1);
+        const h = Math.floor(secs / 3600),
+          m = Math.floor((secs % 3600) / 60),
+          s = secs % 60;
+        document.getElementById("th").textContent = String(h).padStart(2, "0");
+        document.getElementById("tm").textContent = String(m).padStart(2, "0");
+        document.getElementById("ts").textContent = String(s).padStart(2, "0");
+      }, 1000);
+
+      // BACK TO TOP
+      window.addEventListener("scroll", () =>
+        document.getElementById("bt").classList.toggle("show", scrollY > 400),
+      );
+
+      loadCart();
+      renderAll();
+    </script>
+  </body>
+</html>

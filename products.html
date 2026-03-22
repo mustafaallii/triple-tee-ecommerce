@@ -1,0 +1,1539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop — Triple Tee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --O: #ff8c00;
+        --Od: #e07000;
+        --D: #1a1a1a;
+        --D2: #232323;
+        --D3: #2e2e2e;
+        --W: #ffffff;
+        --F: #f3f3f3;
+        --G: #888;
+        --Gn: #00a550;
+        --R: #e31837;
+        --B: #146eb4;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--F);
+        color: var(--D);
+      }
+      .tb {
+        background: var(--D2);
+        padding: 6px 24px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #ccc;
+      }
+      .tb a {
+        color: #ccc;
+        text-decoration: none;
+        margin-left: 14px;
+      }
+      .tb a:hover {
+        color: var(--O);
+      }
+      .nav {
+        background: var(--D);
+        padding: 10px 24px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .logo img {
+        height: 44px;
+        width: auto;
+        object-fit: contain;
+      }
+      .logo-text {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 34px;
+        color: var(--O);
+        letter-spacing: 3px;
+      }
+      .logo-text em {
+        color: var(--W);
+        font-style: normal;
+      }
+      .searchbox {
+        flex: 1;
+        display: flex;
+        max-width: 680px;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .searchbox input {
+        flex: 1;
+        padding: 11px 14px;
+        border: none;
+        font-size: 13px;
+        font-family: "Poppins", sans-serif;
+        outline: none;
+      }
+      .searchbox button {
+        background: var(--O);
+        border: none;
+        padding: 0 20px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .navr {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+      }
+      .ni {
+        display: flex;
+        flex-direction: column;
+        color: var(--W);
+        font-size: 12px;
+        padding: 5px 9px;
+        border: 1px solid transparent;
+        border-radius: 2px;
+        text-decoration: none;
+        white-space: nowrap;
+        line-height: 1.5;
+      }
+      .ni:hover {
+        border-color: var(--W);
+      }
+      .ni small {
+        color: #bbb;
+        font-size: 11px;
+      }
+      .ni b {
+        font-size: 13px;
+      }
+      .cartni {
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+      }
+      .cartni .cc {
+        color: var(--O);
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .crumb {
+        background: var(--W);
+        padding: 8px 24px;
+        font-size: 12px;
+        color: var(--G);
+        border-bottom: 1px solid #eee;
+      }
+      .crumb a {
+        color: var(--B);
+        text-decoration: none;
+      }
+      .catbar {
+        background: var(--D3);
+        display: flex;
+        overflow-x: auto;
+        padding: 0 14px;
+      }
+      .catbar::-webkit-scrollbar {
+        display: none;
+      }
+      .catbar button {
+        background: none;
+        border: none;
+        color: var(--W);
+        font-size: 13px;
+        font-family: "Poppins", sans-serif;
+        padding: 13px 18px;
+        cursor: pointer;
+        white-space: nowrap;
+        border-bottom: 3px solid transparent;
+        transition: all 0.2s;
+        font-weight: 500;
+      }
+      .catbar button:hover {
+        color: var(--O);
+      }
+      .catbar button.on {
+        color: var(--O);
+        border-bottom-color: var(--O);
+        font-weight: 700;
+      }
+      .strip {
+        background: linear-gradient(135deg, #1a1a1a, #2d1600);
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .strip h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 36px;
+        color: var(--W);
+        letter-spacing: 2px;
+      }
+      .strip h1 em {
+        color: var(--O);
+        font-style: normal;
+      }
+      .strip p {
+        font-size: 13px;
+        color: #aaa;
+        margin-top: 3px;
+      }
+      .strip .bigico {
+        font-size: 60px;
+        opacity: 0.2;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        min-height: 70vh;
+      }
+      .side {
+        background: var(--W);
+        padding: 14px;
+        border-right: 1px solid #eee;
+      }
+      .side-sec {
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .side-sec:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+      .side-title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--D);
+        margin-bottom: 10px;
+      }
+      .side-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 8px 10px;
+        background: none;
+        border: none;
+        font-size: 13px;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        color: #444;
+        border-radius: 3px;
+        transition: all 0.15s;
+      }
+      .side-btn:hover {
+        background: #fff8f0;
+        color: var(--O);
+      }
+      .side-btn.on {
+        background: var(--O);
+        color: #000;
+        font-weight: 700;
+      }
+      .pr-inputs {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .pr-inputs input {
+        flex: 1;
+        padding: 7px;
+        border: 1px solid #ddd;
+        font-size: 12px;
+        font-family: "Poppins", sans-serif;
+        outline: none;
+        text-align: center;
+        border-radius: 2px;
+      }
+      .pr-inputs input:focus {
+        border-color: var(--O);
+      }
+      .szgrid {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+      .sz {
+        padding: 5px 11px;
+        border: 1px solid #ddd;
+        background: var(--W);
+        font-size: 11px;
+        cursor: pointer;
+        font-family: "Poppins", sans-serif;
+        border-radius: 2px;
+        transition: all 0.2s;
+      }
+      .sz.on,
+      .sz:hover {
+        background: var(--O);
+        border-color: var(--O);
+        font-weight: 700;
+      }
+      .app-btn {
+        width: 100%;
+        padding: 10px;
+        background: var(--O);
+        border: none;
+        font-size: 12px;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        text-transform: uppercase;
+        cursor: pointer;
+        margin-top: 12px;
+        border-radius: 2px;
+      }
+      .app-btn:hover {
+        background: var(--Od);
+      }
+      .clr-btn {
+        width: 100%;
+        padding: 8px;
+        background: none;
+        border: 1px solid #ddd;
+        font-size: 12px;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        margin-top: 6px;
+        border-radius: 2px;
+      }
+      .clr-btn:hover {
+        border-color: var(--O);
+        color: var(--O);
+      }
+      .parea {
+        padding: 14px;
+      }
+      .toolbar {
+        background: var(--W);
+        border: 1px solid #eee;
+        padding: 11px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+        border-radius: 2px;
+      }
+      .rc-info {
+        font-size: 13px;
+        color: var(--G);
+      }
+      .rc-info b {
+        color: var(--D);
+        font-size: 15px;
+      }
+      .rc-info .ctag {
+        color: var(--O);
+        font-weight: 700;
+      }
+      .sortsel {
+        padding: 8px 10px;
+        border: 1px solid #ddd;
+        font-size: 13px;
+        font-family: "Poppins", sans-serif;
+        outline: none;
+        cursor: pointer;
+        border-radius: 2px;
+      }
+      .sortsel:focus {
+        border-color: var(--O);
+      }
+      .vbtns {
+        display: flex;
+        gap: 3px;
+      }
+      .vb {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #ddd;
+        background: var(--W);
+        cursor: pointer;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        border-radius: 2px;
+      }
+      .vb.on {
+        background: var(--O);
+        border-color: var(--O);
+      }
+      .pgrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .plist {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pc {
+        background: var(--W);
+        border: 1px solid #e5e5e5;
+        border-radius: 3px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        transition:
+          box-shadow 0.2s,
+          transform 0.2s;
+      }
+      .pc:hover {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+      .pc:hover .qadd {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .pbadge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 3;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 8px;
+        text-transform: uppercase;
+        border-radius: 2px;
+      }
+      .bs {
+        background: var(--R);
+        color: #fff;
+      }
+      .bn {
+        background: var(--Gn);
+        color: #fff;
+      }
+      .bh {
+        background: var(--O);
+        color: #000;
+      }
+      .bb {
+        background: var(--B);
+        color: #fff;
+      }
+      .wh {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 3;
+        background: var(--W);
+        border: 1px solid #ddd;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 13px;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .pc:hover .wh {
+        opacity: 1;
+      }
+      .wh:hover {
+        background: var(--O);
+      }
+      .pimg {
+        width: 100%;
+        aspect-ratio: 1;
+        background: var(--F);
+        overflow: hidden;
+        position: relative;
+      }
+      .pimg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .pc:hover .pimg img {
+        transform: scale(1.06);
+      }
+      .qadd {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--O);
+        border: none;
+        padding: 9px;
+        font-size: 11px;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(100%);
+        transition: all 0.3s;
+        text-transform: uppercase;
+      }
+      .pbody {
+        padding: 10px;
+      }
+      .pbrand {
+        font-size: 10px;
+        color: var(--G);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 2px;
+      }
+      .pname {
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+        margin-bottom: 5px;
+        height: 37px;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .prat {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 5px;
+      }
+      .stars {
+        color: var(--O);
+        font-size: 11px;
+      }
+      .rct {
+        font-size: 10px;
+        color: var(--G);
+      }
+      .ppr {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .pnow {
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .pold {
+        font-size: 11px;
+        color: var(--G);
+        text-decoration: line-through;
+      }
+      .psave {
+        font-size: 10px;
+        color: var(--R);
+        font-weight: 700;
+        background: #fff0f0;
+        padding: 1px 4px;
+        border-radius: 2px;
+      }
+      .pdel {
+        font-size: 10px;
+        color: var(--Gn);
+        margin-top: 4px;
+      }
+      .lc {
+        background: var(--W);
+        border: 1px solid #e5e5e5;
+        border-radius: 3px;
+        display: flex;
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+        cursor: pointer;
+      }
+      .lc:hover {
+        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.1);
+      }
+      .limg {
+        width: 150px;
+        min-height: 150px;
+        background: var(--F);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .limg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .lbody {
+        padding: 14px;
+        flex: 1;
+      }
+      .lacts {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        justify-content: center;
+        min-width: 140px;
+        border-left: 1px solid #eee;
+      }
+      .ladd {
+        padding: 10px;
+        background: var(--O);
+        border: none;
+        font-size: 12px;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        text-transform: uppercase;
+        cursor: pointer;
+        border-radius: 2px;
+      }
+      .ladd:hover {
+        background: var(--Od);
+      }
+      .lwish {
+        padding: 9px;
+        background: none;
+        border: 1px solid #ddd;
+        font-size: 12px;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        border-radius: 2px;
+      }
+      .lwish:hover {
+        border-color: var(--O);
+        color: var(--O);
+      }
+      .nores {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--G);
+      }
+      .nores .ni2 {
+        font-size: 52px;
+        margin-bottom: 12px;
+      }
+      .nores h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 24px;
+        letter-spacing: 1px;
+        color: var(--D);
+        margin-bottom: 8px;
+      }
+      .pages {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        margin-top: 24px;
+        padding-bottom: 32px;
+      }
+      .pbtn {
+        width: 36px;
+        height: 36px;
+        border: 1px solid #ddd;
+        background: var(--W);
+        font-size: 13px;
+        cursor: pointer;
+        font-family: "Poppins", sans-serif;
+        transition: all 0.2s;
+        border-radius: 2px;
+      }
+      .pbtn.on,
+      .pbtn:hover {
+        background: var(--O);
+        border-color: var(--O);
+        font-weight: 700;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: var(--D);
+        color: var(--W);
+        padding: 13px 20px;
+        font-size: 13px;
+        border-left: 4px solid var(--O);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+        transform: translateY(80px);
+        opacity: 0;
+        transition: all 0.35s;
+        z-index: 9999;
+        border-radius: 2px;
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      footer {
+        background: var(--D);
+        color: #666;
+        text-align: center;
+        padding: 18px;
+        font-size: 12px;
+        border-top: 3px solid var(--O);
+      }
+      footer a {
+        color: #666;
+        text-decoration: none;
+        margin: 0 10px;
+      }
+      footer a:hover {
+        color: var(--O);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tb">
+      <span
+        >📍 <strong style="color: #fff">Nairobi, Kenya</strong> &nbsp;|&nbsp;
+        <a href="tel:+254721501036">📞 +254 721 501 036</a></span
+      >
+      <div>
+        <a href="index.html">Home</a>
+        <a href="#">Track Order</a>
+        <a href="#">Help</a>
+        <select
+          onchange="setCur(this.value)"
+          style="
+            background: transparent;
+            border: 1px solid #555;
+            color: #fff;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-family: &quot;Poppins&quot;, sans-serif;
+            cursor: pointer;
+            margin-left: 12px;
+          "
+        >
+          <option value="KES">🇰🇪 KSh</option>
+          <option value="USD">🇺🇸 USD</option>
+        </select>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html" class="logo">
+        <img
+          src="images/logo.jpg"
+          alt="Triple Tee"
+          onerror="
+            this.style.display = 'none';
+            this.nextElementSibling.style.display = 'block';
+          "
+        />
+        <span class="logo-text" style="display: none">Triple<em>Tee</em></span>
+      </a>
+      <div class="searchbox">
+        <input
+          type="text"
+          id="sq"
+          placeholder="Search shirts, shoes, jackets..."
+          onkeyup="run()"
+        />
+        <button onclick="run()">🔍</button>
+      </div>
+      <div class="navr">
+        <a href="login.html" class="ni"
+          ><small>Hello, Sign in</small><b>Account ▾</b></a
+        >
+        <a href="cart.html" class="ni cartni"
+          ><span>🛒</span><span class="cc" id="cc">0</span><b>Cart</b></a
+        >
+      </div>
+    </nav>
+
+    <div class="catbar" id="catbar">
+      <button class="on" data-cat="all" onclick="pick('all', this)">
+        ☰ All Products
+      </button>
+      <button data-cat="shirts" onclick="pick('shirts', this)">
+        👔 Shirts
+      </button>
+      <button data-cat="trousers" onclick="pick('trousers', this)">
+        👖 Trousers
+      </button>
+      <button data-cat="shoes" onclick="pick('shoes', this)">👟 Shoes</button>
+      <button data-cat="jackets" onclick="pick('jackets', this)">
+        🧥 Jackets
+      </button>
+      <button
+        data-cat="sale"
+        onclick="pick('sale', this)"
+        style="color: #ff9999"
+      >
+        🔥 Sale
+      </button>
+      <button data-cat="new" onclick="pick('new', this)" style="color: #99ffbb">
+        ✨ New
+      </button>
+      <button data-cat="best" onclick="pick('best', this)">
+        🏆 Best Sellers
+      </button>
+    </div>
+
+    <div class="crumb">
+      <a href="index.html">Home</a> › <span id="crumb">All Products</span>
+    </div>
+
+    <div class="strip">
+      <div>
+        <h1 id="ptitle">All <em>Products</em></h1>
+        <p id="psub">Premium men's fashion — Nairobi's best</p>
+      </div>
+      <div class="bigico" id="pico">👔</div>
+    </div>
+
+    <div class="layout">
+      <aside class="side">
+        <div class="side-sec">
+          <div class="side-title">Category</div>
+          <button class="side-btn on" onclick="pickSide('all', this)">
+            All Products
+          </button>
+          <button class="side-btn" onclick="pickSide('shirts', this)">
+            👔 Shirts
+          </button>
+          <button class="side-btn" onclick="pickSide('trousers', this)">
+            👖 Trousers
+          </button>
+          <button class="side-btn" onclick="pickSide('shoes', this)">
+            👟 Shoes
+          </button>
+          <button class="side-btn" onclick="pickSide('jackets', this)">
+            🧥 Jackets
+          </button>
+          <button
+            class="side-btn"
+            onclick="pickSide('sale', this)"
+            style="color: var(--R)"
+          >
+            🔥 Sale Items
+          </button>
+          <button
+            class="side-btn"
+            onclick="pickSide('new', this)"
+            style="color: var(--Gn)"
+          >
+            ✨ New Arrivals
+          </button>
+          <button class="side-btn" onclick="pickSide('best', this)">
+            🏆 Best Sellers
+          </button>
+        </div>
+        <div class="side-sec">
+          <div class="side-title">Price (KSh)</div>
+          <input
+            type="range"
+            min="0"
+            max="15000"
+            value="15000"
+            id="pslider"
+            oninput="
+              document.getElementById('maxP').value = this.value;
+              run();
+            "
+            style="width: 100%; accent-color: var(--O); margin-top: 6px"
+          />
+          <div class="pr-inputs">
+            <input
+              type="number"
+              value="0"
+              id="minP"
+              placeholder="Min"
+              onchange="run()"
+            />
+            <span style="color: var(--G)">—</span>
+            <input
+              type="number"
+              value="15000"
+              id="maxP"
+              placeholder="Max"
+              onchange="run()"
+            />
+          </div>
+        </div>
+        <div class="side-sec">
+          <div class="side-title">Size</div>
+          <div class="szgrid">
+            <button class="sz" onclick="this.classList.toggle('on')">XS</button>
+            <button class="sz on" onclick="this.classList.toggle('on')">
+              S
+            </button>
+            <button class="sz on" onclick="this.classList.toggle('on')">
+              M
+            </button>
+            <button class="sz" onclick="this.classList.toggle('on')">L</button>
+            <button class="sz" onclick="this.classList.toggle('on')">XL</button>
+            <button class="sz" onclick="this.classList.toggle('on')">
+              XXL
+            </button>
+          </div>
+        </div>
+        <div class="side-sec">
+          <div class="side-title">Rating</div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label
+              style="
+                font-size: 12px;
+                display: flex;
+                gap: 7px;
+                align-items: center;
+                cursor: pointer;
+              "
+              ><input
+                type="radio"
+                name="rat"
+                value="0"
+                checked
+                onchange="run()"
+                style="accent-color: var(--O)"
+              />
+              All ratings</label
+            >
+            <label
+              style="
+                font-size: 12px;
+                display: flex;
+                gap: 7px;
+                align-items: center;
+                cursor: pointer;
+              "
+              ><input
+                type="radio"
+                name="rat"
+                value="4"
+                onchange="run()"
+                style="accent-color: var(--O)"
+              /><span style="color: var(--O)">★★★★</span> & up</label
+            >
+            <label
+              style="
+                font-size: 12px;
+                display: flex;
+                gap: 7px;
+                align-items: center;
+                cursor: pointer;
+              "
+              ><input
+                type="radio"
+                name="rat"
+                value="3"
+                onchange="run()"
+                style="accent-color: var(--O)"
+              /><span style="color: var(--O)">★★★</span> & up</label
+            >
+          </div>
+        </div>
+        <button class="app-btn" onclick="run()">✓ Apply Filters</button>
+        <button class="clr-btn" onclick="resetAll()">✕ Clear All</button>
+      </aside>
+
+      <div class="parea">
+        <div class="toolbar">
+          <div class="rc-info">
+            Showing <b id="rcount">0</b> results
+            <span class="ctag" id="ctag"></span>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <select class="sortsel" id="sortsel" onchange="run()">
+              <option value="def">Sort: Featured</option>
+              <option value="pa">Price: Low → High</option>
+              <option value="pd">Price: High → Low</option>
+              <option value="rat">Best Rated</option>
+              <option value="pop">Most Popular</option>
+              <option value="new">New First</option>
+            </select>
+            <div class="vbtns">
+              <button
+                class="vb on"
+                id="gbtn"
+                onclick="setView('grid')"
+                title="Grid"
+              >
+                ⊞
+              </button>
+              <button
+                class="vb"
+                id="lbtn"
+                onclick="setView('list')"
+                title="List"
+              >
+                ☰
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="box" class="pgrid"></div>
+        <div class="pages">
+          <button class="pbtn on">1</button>
+          <button class="pbtn">2</button>
+          <button class="pbtn">3</button>
+          <button class="pbtn">4</button>
+          <button class="pbtn">›</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <footer>
+      © 2025 <strong style="color: var(--O)">Triple Tee</strong> · Mustafa Ali
+      Haji · Nairobi, Kenya &nbsp;|&nbsp; <a href="index.html">Home</a
+      ><a href="cart.html">Cart</a><a href="login.html">Account</a>
+    </footer>
+
+    <script>
+      const ALL = [
+        {
+          id: 1,
+          name: "Classic Oxford Shirt",
+          brand: "TripleTee Basics",
+          price: 2800,
+          old: null,
+          img: "images/shirt1.jpg",
+          badge: "Best",
+          stars: 4.8,
+          rev: 234,
+          cat: "shirts",
+        },
+        {
+          id: 2,
+          name: "Slim Fit Chinos",
+          brand: "Urban Edge",
+          price: 3200,
+          old: 4500,
+          img: "images/trouser1.jpg",
+          badge: "Sale",
+          stars: 4.6,
+          rev: 187,
+          cat: "trousers",
+        },
+        {
+          id: 3,
+          name: "Leather Derby Shoes",
+          brand: "StepUp Co.",
+          price: 5500,
+          old: null,
+          img: "images/shoe1.jpg",
+          badge: "Hot",
+          stars: 4.9,
+          rev: 312,
+          cat: "shoes",
+        },
+        {
+          id: 4,
+          name: "Bomber Jacket",
+          brand: "StreetKing",
+          price: 6800,
+          old: 9200,
+          img: "images/jacket1.jpg",
+          badge: "Sale",
+          stars: 4.7,
+          rev: 156,
+          cat: "jackets",
+        },
+        {
+          id: 5,
+          name: "Polo Shirt - Navy",
+          brand: "TripleTee Basics",
+          price: 1900,
+          old: null,
+          img: "images/shirt2.jpg",
+          badge: "New",
+          stars: 4.5,
+          rev: 98,
+          cat: "shirts",
+        },
+        {
+          id: 6,
+          name: "Cargo Trousers",
+          brand: "Urban Edge",
+          price: 3800,
+          old: null,
+          img: "images/trouser2.jpg",
+          badge: "New",
+          stars: 4.4,
+          rev: 74,
+          cat: "trousers",
+        },
+        {
+          id: 7,
+          name: "White Sneakers",
+          brand: "StepUp Co.",
+          price: 4200,
+          old: 5800,
+          img: "images/shoe2.jpg",
+          badge: "Sale",
+          stars: 4.8,
+          rev: 445,
+          cat: "shoes",
+        },
+        {
+          id: 8,
+          name: "Denim Jacket",
+          brand: "StreetKing",
+          price: 5200,
+          old: null,
+          img: "images/jacket2.jpg",
+          badge: "Hot",
+          stars: 4.6,
+          rev: 201,
+          cat: "jackets",
+        },
+        {
+          id: 9,
+          name: "Linen Shirt",
+          brand: "TripleTee Basics",
+          price: 2400,
+          old: null,
+          img: "images/shirt3.jpg",
+          badge: "Best",
+          stars: 4.7,
+          rev: 167,
+          cat: "shirts",
+        },
+        {
+          id: 10,
+          name: "Formal Trousers",
+          brand: "SharpDress",
+          price: 4100,
+          old: null,
+          img: "images/trouser3.jpg",
+          badge: "Best",
+          stars: 4.9,
+          rev: 289,
+          cat: "trousers",
+        },
+        {
+          id: 11,
+          name: "Loafers - Brown",
+          brand: "StepUp Co.",
+          price: 4800,
+          old: 6200,
+          img: "images/shoe3.jpg",
+          badge: "Sale",
+          stars: 4.5,
+          rev: 132,
+          cat: "shoes",
+        },
+        {
+          id: 12,
+          name: "Varsity Jacket",
+          brand: "StreetKing",
+          price: 7500,
+          old: null,
+          img: "images/jacket3.jpg",
+          badge: "New",
+          stars: 4.8,
+          rev: 88,
+          cat: "jackets",
+        },
+        {
+          id: 13,
+          name: "Striped T-Shirt",
+          brand: "TripleTee Basics",
+          price: 1500,
+          old: null,
+          img: "images/shirt4.jpg",
+          badge: null,
+          stars: 4.3,
+          rev: 56,
+          cat: "shirts",
+        },
+        {
+          id: 14,
+          name: "Slim Jeans - Black",
+          brand: "DenimKing",
+          price: 3600,
+          old: 4800,
+          img: "images/trouser4.jpg",
+          badge: "Sale",
+          stars: 4.7,
+          rev: 321,
+          cat: "trousers",
+        },
+        {
+          id: 15,
+          name: "Canvas Sneakers",
+          brand: "StepUp Co.",
+          price: 3100,
+          old: null,
+          img: "images/shoe4.jpg",
+          badge: "New",
+          stars: 4.4,
+          rev: 143,
+          cat: "shoes",
+        },
+        {
+          id: 16,
+          name: "Graphic Tee",
+          brand: "StreetKing",
+          price: 1200,
+          old: null,
+          img: "images/shirt5.jpg",
+          badge: "Hot",
+          stars: 4.2,
+          rev: 212,
+          cat: "shirts",
+        },
+        {
+          id: 17,
+          name: "Dress Shirt - Blue",
+          brand: "SharpDress",
+          price: 3300,
+          old: null,
+          img: "images/shirt6.jpg",
+          badge: "Best",
+          stars: 4.8,
+          rev: 178,
+          cat: "shirts",
+        },
+        {
+          id: 18,
+          name: "Sweatpants",
+          brand: "Urban Edge",
+          price: 2600,
+          old: 3400,
+          img: "images/trouser5.jpg",
+          badge: "Sale",
+          stars: 4.3,
+          rev: 94,
+          cat: "trousers",
+        },
+        {
+          id: 19,
+          name: "Chelsea Boots",
+          brand: "StepUp Co.",
+          price: 7200,
+          old: null,
+          img: "images/shoe5.jpg",
+          badge: "Best",
+          stars: 4.9,
+          rev: 267,
+          cat: "shoes",
+        },
+        {
+          id: 20,
+          name: "Windbreaker Jacket",
+          brand: "StreetKing",
+          price: 8900,
+          old: 11500,
+          img: "images/jacket4.jpg",
+          badge: "Sale",
+          stars: 4.7,
+          rev: 145,
+          cat: "jackets",
+        },
+        {
+          id: 21,
+          name: "Roll-up Chinos",
+          brand: "SharpDress",
+          price: 2900,
+          old: null,
+          img: "images/trouser6.jpg",
+          badge: "New",
+          stars: 4.5,
+          rev: 63,
+          cat: "trousers",
+        },
+        {
+          id: 22,
+          name: "Suede Loafers",
+          brand: "StepUp Co.",
+          price: 5800,
+          old: 7500,
+          img: "images/shoe6.jpg",
+          badge: "Sale",
+          stars: 4.6,
+          rev: 89,
+          cat: "shoes",
+        },
+        {
+          id: 23,
+          name: "Block Henley Shirt",
+          brand: "TripleTee Basics",
+          price: 2100,
+          old: null,
+          img: "images/shirt7.jpg",
+          badge: "New",
+          stars: 4.4,
+          rev: 44,
+          cat: "shirts",
+        },
+        {
+          id: 24,
+          name: "Quilted Jacket",
+          brand: "StreetKing",
+          price: 9500,
+          old: 12000,
+          img: "images/jacket5.jpg",
+          badge: "Sale",
+          stars: 4.8,
+          rev: 112,
+          cat: "jackets",
+        },
+      ];
+      let cur = "KES",
+        cat = "all",
+        view = "grid",
+        cart = [];
+      const INFO = {
+        all: ["All Products", "Premium men's fashion — Nairobi's best", "👔"],
+        shirts: ["Shirts", "Oxford, Polo, Linen, Graphic & more", "👔"],
+        trousers: ["Trousers", "Chinos, Jeans, Cargo, Formal & more", "👖"],
+        shoes: ["Shoes", "Sneakers, Loafers, Boots & more", "👟"],
+        jackets: ["Jackets", "Bombers, Denim, Varsity, Quilted & more", "🧥"],
+        sale: ["Sale Items", "Up to 40% off — Limited time!", "🔥"],
+        new: ["New Arrivals", "Fresh drops just in", "✨"],
+        best: ["Best Sellers", "Most loved by our customers", "🏆"],
+      };
+      function setCur(v) {
+        cur = v;
+        run();
+      }
+      function fmt(k) {
+        return cur === "USD"
+          ? "$" + (k * 0.0077).toFixed(2)
+          : "KSh " + k.toLocaleString();
+      }
+      function loadCart() {
+        try {
+          cart = JSON.parse(localStorage.getItem("ttCart")) || [];
+        } catch (e) {
+          cart = [];
+        }
+        updCC();
+      }
+      function updCC() {
+        document.getElementById("cc").textContent = cart.reduce(
+          (a, i) => a + i.qty,
+          0,
+        );
+      }
+      function addToCart(id) {
+        const p = ALL.find((x) => x.id === id);
+        if (!p) return;
+        const e = cart.find((x) => x.id === id);
+        if (e) e.qty++;
+        else cart.push({ ...p, qty: 1 });
+        localStorage.setItem("ttCart", JSON.stringify(cart));
+        updCC();
+        toast("✓ " + p.name + " added to cart!");
+      }
+      function toast(m) {
+        const t = document.getElementById("toast");
+        t.textContent = m;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+      }
+      function pick(c, btn) {
+        cat = c;
+        document
+          .querySelectorAll(".catbar button")
+          .forEach((b) => b.classList.remove("on"));
+        if (btn) btn.classList.add("on");
+        const sbs = document.querySelectorAll(".side-btn");
+        const map = {
+          all: 0,
+          shirts: 1,
+          trousers: 2,
+          shoes: 3,
+          jackets: 4,
+          sale: 5,
+          new: 6,
+          best: 7,
+        };
+        sbs.forEach((b) => b.classList.remove("on"));
+        if (sbs[map[c]]) sbs[map[c]].classList.add("on");
+        updateBanner(c);
+        run();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function pickSide(c, btn) {
+        cat = c;
+        document
+          .querySelectorAll(".side-btn")
+          .forEach((b) => b.classList.remove("on"));
+        if (btn) btn.classList.add("on");
+        document
+          .querySelectorAll(".catbar button")
+          .forEach((b) => b.classList.toggle("on", b.dataset.cat === c));
+        updateBanner(c);
+        run();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function updateBanner(c) {
+        const d = INFO[c] || INFO.all;
+        document.getElementById("ptitle").textContent = d[0];
+        document.getElementById("psub").textContent = d[1];
+        document.getElementById("pico").textContent = d[2];
+        document.getElementById("crumb").textContent = d[0];
+        document.getElementById("ctag").textContent =
+          c !== "all" ? "— " + d[0] : "";
+      }
+      function setView(v) {
+        view = v;
+        document.getElementById("gbtn").classList.toggle("on", v === "grid");
+        document.getElementById("lbtn").classList.toggle("on", v === "list");
+        run();
+      }
+      function run() {
+        let list = [...ALL];
+        if (cat === "sale") list = list.filter((p) => p.old !== null);
+        else if (cat === "new") list = list.filter((p) => p.badge === "New");
+        else if (cat === "best") list = list.sort((a, b) => b.rev - a.rev);
+        else if (cat !== "all") list = list.filter((p) => p.cat === cat);
+        const mn = parseInt(document.getElementById("minP").value) || 0;
+        const mx = parseInt(document.getElementById("maxP").value) || 99999;
+        list = list.filter((p) => p.price >= mn && p.price <= mx);
+        const rv = parseFloat(
+          document.querySelector('input[name="rat"]:checked')?.value || 0,
+        );
+        if (rv > 0) list = list.filter((p) => p.stars >= rv);
+        const q = document.getElementById("sq").value.trim().toLowerCase();
+        if (q)
+          list = list.filter(
+            (p) =>
+              p.name.toLowerCase().includes(q) ||
+              p.brand.toLowerCase().includes(q) ||
+              p.cat.includes(q),
+          );
+        const s = document.getElementById("sortsel").value;
+        if (s === "pa") list.sort((a, b) => a.price - b.price);
+        if (s === "pd") list.sort((a, b) => b.price - a.price);
+        if (s === "rat") list.sort((a, b) => b.stars - a.stars);
+        if (s === "pop") list.sort((a, b) => b.rev - a.rev);
+        if (s === "new")
+          list = [
+            ...list.filter((p) => p.badge === "New"),
+            ...list.filter((p) => p.badge !== "New"),
+          ];
+        document.getElementById("rcount").textContent = list.length;
+        const box = document.getElementById("box");
+        if (list.length === 0) {
+          box.className = "";
+          box.innerHTML = `<div class="nores"><div class="ni2">🔍</div><h3>No Products Found</h3><p style="font-size:13px">Try changing your filters.</p><button onclick="resetAll()" style="margin-top:12px;padding:9px 22px;background:var(--O);border:none;font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;cursor:pointer;border-radius:2px">Clear Filters</button></div>`;
+          return;
+        }
+        if (view === "grid") {
+          box.className = "pgrid";
+          box.innerHTML = list.map(gc).join("");
+        } else {
+          box.className = "plist";
+          box.innerHTML = list.map(lc).join("");
+        }
+      }
+      function gc(p) {
+        const d = p.old ? Math.round((1 - p.price / p.old) * 100) : null;
+        const bc =
+          { Best: "bb", Sale: "bs", New: "bn", Hot: "bh" }[p.badge] || "";
+        return `<div class="pc" onclick="window.location.href='product-detail.html?id=${p.id}'">
+    ${p.badge ? `<div class="pbadge ${bc}">${p.badge}</div>` : ""}
+    <button class="wh" onclick="event.stopPropagation();toast('❤️ Saved!')">♡</button>
+    <div class="pimg"><img src="${p.img}" alt="${p.name}" loading="lazy"/>
+    <button class="qadd" onclick="event.stopPropagation();addToCart(${p.id})">+ Add to Cart</button></div>
+    <div class="pbody">
+      <div class="pbrand">${p.brand}</div>
+      <div class="pname">${p.name}</div>
+      <div class="prat"><span class="stars">${"★".repeat(Math.floor(p.stars))}${"☆".repeat(5 - Math.floor(p.stars))}</span><span class="rct">(${p.rev})</span></div>
+      <div class="ppr"><span class="pnow">${fmt(p.price)}</span>${p.old ? `<span class="pold">${fmt(p.old)}</span><span class="psave">-${d}%</span>` : ""}</div>
+      <div class="pdel">✓ Free delivery above KSh 2,000</div>
+    </div></div>`;
+      }
+      function lc(p) {
+        const d = p.old ? Math.round((1 - p.price / p.old) * 100) : null;
+        return `<div class="lc" onclick="window.location.href='product-detail.html?id=${p.id}'">
+    <div class="limg"><img src="${p.img}" alt="${p.name}" loading="lazy"/></div>
+    <div class="lbody">
+      <div class="pbrand">${p.brand}</div>
+      <div class="pname" style="font-size:15px;height:auto;margin-bottom:8px">${p.name}</div>
+      <div class="prat"><span class="stars">${"★".repeat(Math.floor(p.stars))}${"☆".repeat(5 - Math.floor(p.stars))}</span><span class="rct">(${p.rev} reviews)</span></div>
+      <div class="ppr" style="margin-top:8px"><span class="pnow" style="font-size:17px">${fmt(p.price)}</span>${p.old ? `<span class="pold">${fmt(p.old)}</span><span class="psave">-${d}%</span>` : ""}</div>
+      <div class="pdel" style="margin-top:6px">✓ Free delivery above KSh 2,000</div>
+    </div>
+    <div class="lacts">
+      <button class="ladd" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart</button>
+      <button class="lwish" onclick="event.stopPropagation();toast('❤️ Saved!')">♡ Wishlist</button>
+    </div></div>`;
+      }
+      function resetAll() {
+        cat = "all";
+        document.getElementById("minP").value = 0;
+        document.getElementById("maxP").value = 15000;
+        document.getElementById("pslider").value = 15000;
+        document.getElementById("sq").value = "";
+        document.getElementById("sortsel").value = "def";
+        document.querySelector('input[name="rat"][value="0"]').checked = true;
+        document
+          .querySelectorAll(".catbar button")
+          .forEach((b, i) => b.classList.toggle("on", i === 0));
+        document
+          .querySelectorAll(".side-btn")
+          .forEach((b, i) => b.classList.toggle("on", i === 0));
+        updateBanner("all");
+        run();
+        toast("✕ Filters cleared");
+      }
+      document.querySelectorAll(".pbtn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll(".pbtn")
+            .forEach((x) => x.classList.remove("on"));
+          b.classList.add("on");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+      window.addEventListener("DOMContentLoaded", () => {
+        loadCart();
+        const p = new URLSearchParams(window.location.search);
+        const c = p.get("cat") || "all";
+        const q = p.get("q") || "";
+        if (q) document.getElementById("sq").value = q;
+        cat = c;
+        document
+          .querySelectorAll(".catbar button")
+          .forEach((b) => b.classList.toggle("on", b.dataset.cat === c));
+        const map = {
+          all: 0,
+          shirts: 1,
+          trousers: 2,
+          shoes: 3,
+          jackets: 4,
+          sale: 5,
+          new: 6,
+          best: 7,
+        };
+        const sbs = document.querySelectorAll(".side-btn");
+        sbs.forEach((b) => b.classList.remove("on"));
+        if (sbs[map[c]]) sbs[map[c]].classList.add("on");
+        updateBanner(c);
+        run();
+      });
+    </script>
+  </body>
+</html>

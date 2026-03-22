@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — Triple Tee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --O: #ff8c00;
+        --Od: #e07000;
+        --D: #1a1a1a;
+        --D2: #232323;
+        --W: #ffffff;
+        --F: #f3f3f3;
+        --G: #888;
+        --Gn: #00a550;
+        --R: #e31837;
+        --B: #146eb4;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--F);
+        color: var(--D);
+      }
+      .tb {
+        background: var(--D2);
+        padding: 6px 24px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #ccc;
+      }
+      .tb a {
+        color: #ccc;
+        text-decoration: none;
+        margin-left: 14px;
+      }
+      .tb a:hover {
+        color: var(--O);
+      }
+      .nav {
+        background: var(--D);
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .logo img {
+        height: 44px;
+        width: auto;
+        object-fit: contain;
+      }
+      .logo-text {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 34px;
+        color: var(--O);
+        letter-spacing: 3px;
+      }
+      .logo-text em {
+        color: var(--W);
+        font-style: normal;
+      }
+      .navhelp {
+        font-size: 12px;
+        color: #ccc;
+      }
+      .navhelp a {
+        color: #ccc;
+        text-decoration: none;
+      }
+      .navhelp a:hover {
+        color: var(--O);
+      }
+      .apage {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 20px;
+      }
+      .acon {
+        width: 100%;
+        max-width: 960px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        box-shadow: 0 6px 30px rgba(0, 0, 0, 0.13);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .aleft {
+        background: var(--D);
+        padding: 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+      }
+      .aleft::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(255, 140, 0, 0.07);
+      }
+      .aleft::after {
+        content: "";
+        position: absolute;
+        bottom: -70px;
+        left: -50px;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: rgba(255, 140, 0, 0.04);
+      }
+      .a-brand {
+        position: relative;
+        z-index: 2;
+      }
+      .alogo {
+        display: flex;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+      .alogo img {
+        height: 52px;
+        width: auto;
+        object-fit: contain;
+      }
+      .alogo-text {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 44px;
+        color: var(--O);
+        letter-spacing: 3px;
+        line-height: 1;
+      }
+      .alogo-text em {
+        color: var(--W);
+        font-style: normal;
+      }
+      .atag {
+        font-size: 11px;
+        color: var(--G);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 28px;
+      }
+      .aquote {
+        font-size: 20px;
+        font-weight: 300;
+        color: var(--W);
+        line-height: 1.5;
+        font-style: italic;
+        margin-bottom: 6px;
+      }
+      .aquoteby {
+        font-size: 11px;
+        color: var(--O);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .aperks {
+        position: relative;
+        z-index: 2;
+        margin-top: auto;
+        padding-top: 28px;
+      }
+      .aperk {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 14px;
+        align-items: flex-start;
+      }
+      .aperk-ico {
+        width: 34px;
+        height: 34px;
+        background: rgba(255, 140, 0, 0.14);
+        border: 1px solid rgba(255, 140, 0, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        flex-shrink: 0;
+        border-radius: 2px;
+      }
+      .aperk-t strong {
+        display: block;
+        font-size: 12px;
+        color: var(--W);
+        margin-bottom: 2px;
+      }
+      .aperk-t span {
+        font-size: 11px;
+        color: #888;
+        line-height: 1.4;
+      }
+      .aright {
+        background: var(--W);
+        padding: 36px;
+      }
+      .atabs {
+        display: flex;
+        border-bottom: 2px solid #eee;
+        margin-bottom: 24px;
+      }
+      .atab {
+        flex: 1;
+        padding: 13px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: "Poppins", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--G);
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition: all 0.3s;
+      }
+      .atab.on {
+        color: var(--O);
+        border-bottom-color: var(--O);
+      }
+      .atab:hover:not(.on) {
+        color: var(--D);
+      }
+      .apanel {
+        display: none;
+      }
+      .apanel.on {
+        display: block;
+        animation: fup 0.3s ease;
+      }
+      @keyframes fup {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .ftitle {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 28px;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+      }
+      .fsub {
+        font-size: 12px;
+        color: var(--G);
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+      .fg {
+        margin-bottom: 14px;
+      }
+      .fl {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--D);
+        margin-bottom: 6px;
+      }
+      .fi {
+        width: 100%;
+        padding: 11px 13px;
+        border: 1px solid #ddd;
+        font-family: "Poppins", sans-serif;
+        font-size: 13px;
+        color: var(--D);
+        outline: none;
+        transition: border-color 0.2s;
+        border-radius: 2px;
+      }
+      .fi:focus {
+        border-color: var(--O);
+      }
+      .frow {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .emsg {
+        font-size: 11px;
+        color: var(--R);
+        margin-top: 5px;
+        display: none;
+      }
+      .emsg.on {
+        display: block;
+      }
+      .pwrap {
+        position: relative;
+      }
+      .ptog {
+        position: absolute;
+        right: 11px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 15px;
+        color: var(--G);
+      }
+      .sbar {
+        display: flex;
+        gap: 3px;
+        margin-top: 6px;
+      }
+      .sseg {
+        height: 3px;
+        flex: 1;
+        background: #eee;
+        transition: background 0.3s;
+        border-radius: 2px;
+      }
+      .slbl {
+        font-size: 11px;
+        color: var(--G);
+        margin-top: 4px;
+      }
+      .fcheck {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        margin-bottom: 14px;
+      }
+      .fcheck input {
+        accent-color: var(--O);
+        width: 15px;
+        height: 15px;
+        margin-top: 2px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .fcheck label {
+        font-size: 12px;
+        color: #555;
+        line-height: 1.5;
+        cursor: pointer;
+      }
+      .fcheck a {
+        color: var(--O);
+        text-decoration: none;
+      }
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 16px 0;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #eee;
+      }
+      .divider span {
+        font-size: 11px;
+        color: var(--G);
+        white-space: nowrap;
+      }
+      .socbtns {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .socbtn {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ddd;
+        background: var(--W);
+        cursor: pointer;
+        font-family: "Poppins", sans-serif;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.2s;
+        border-radius: 2px;
+      }
+      .socbtn:hover {
+        border-color: var(--O);
+        background: #fff8f0;
+      }
+      .subbtn {
+        width: 100%;
+        padding: 13px;
+        background: var(--O);
+        border: none;
+        color: #000;
+        font-size: 12px;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        margin-bottom: 10px;
+        border-radius: 2px;
+      }
+      .subbtn:hover {
+        background: var(--Od);
+      }
+      .flink {
+        text-align: right;
+        margin: -6px 0 12px;
+      }
+      .flink a {
+        font-size: 11px;
+        color: var(--B);
+        text-decoration: none;
+      }
+      .flink a:hover {
+        text-decoration: underline;
+      }
+      .succ {
+        display: none;
+        text-align: center;
+        padding: 28px 0;
+      }
+      .succ.on {
+        display: block;
+        animation: fup 0.5s ease;
+      }
+      .succ .si {
+        font-size: 54px;
+        margin-bottom: 12px;
+      }
+      .succ h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .succ p {
+        font-size: 13px;
+        color: var(--G);
+        margin-bottom: 18px;
+        line-height: 1.7;
+      }
+      .succ a {
+        display: inline-block;
+        padding: 11px 26px;
+        background: var(--O);
+        color: #000;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 2px;
+      }
+      footer {
+        background: var(--D);
+        color: #666;
+        text-align: center;
+        padding: 16px;
+        font-size: 12px;
+        border-top: 3px solid var(--O);
+      }
+      footer a {
+        color: #666;
+        text-decoration: none;
+        margin: 0 10px;
+      }
+      footer a:hover {
+        color: var(--O);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tb">
+      <span
+        >Triple Tee · Dress Sharp. Live Bold. ·
+        <a href="tel:+254721501036">📞 +254 721 501 036</a></span
+      >
+      <div><a href="index.html">Home</a><a href="#">Help</a></div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html" class="logo">
+        <img
+          src="images/logo.jpg"
+          alt="Triple Tee"
+          onerror="
+            this.style.display = 'none';
+            this.nextElementSibling.style.display = 'block';
+          "
+        />
+        <span class="logo-text" style="display: none">Triple<em>Tee</em></span>
+      </a>
+      <div class="navhelp">
+        Need help?
+        <a href="tel:+254721501036">+254 721 501 036</a> &nbsp;|&nbsp;
+        <a href="mailto:mustafaalihajji43@gmail.com"
+          >mustafaalihajji43@gmail.com</a
+        >
+      </div>
+    </nav>
+
+    <div class="apage">
+      <div class="acon">
+        <div class="aleft">
+          <div class="a-brand">
+            <div class="alogo">
+              <img
+                src="images/logo.jpg"
+                alt="Triple Tee"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'block';
+                "
+              />
+              <span class="alogo-text" style="display: none"
+                >Triple<em>Tee</em></span
+              >
+            </div>
+            <div class="atag">Dress Sharp. Live Bold.</div>
+            <div class="aquote">
+              "Style is a way to say who you are without speaking."
+            </div>
+            <div class="aquoteby">— Rachel Zoe</div>
+          </div>
+          <div class="aperks">
+            <div class="aperk">
+              <div class="aperk-ico">⭐</div>
+              <div class="aperk-t">
+                <strong>Members-Only Deals</strong
+                ><span>Exclusive discounts and early access to new drops</span>
+              </div>
+            </div>
+            <div class="aperk">
+              <div class="aperk-ico">🚚</div>
+              <div class="aperk-t">
+                <strong>Fast Nairobi Delivery</strong
+                ><span>Same-day delivery for orders placed before 12PM</span>
+              </div>
+            </div>
+            <div class="aperk">
+              <div class="aperk-ico">📦</div>
+              <div class="aperk-t">
+                <strong>Easy Order Tracking</strong
+                ><span>Track every order from your account dashboard</span>
+              </div>
+            </div>
+            <div class="aperk">
+              <div class="aperk-ico">📱</div>
+              <div class="aperk-t">
+                <strong>M-Pesa & Card Payments</strong
+                ><span>Multiple secure payment options available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="aright">
+          <div class="atabs">
+            <button class="atab on" onclick="sw('login')">Sign In</button>
+            <button class="atab" onclick="sw('register')">
+              Create Account
+            </button>
+          </div>
+
+          <div class="apanel on" id="pl">
+            <h2 class="ftitle">Welcome Back!</h2>
+            <p class="fsub">
+              Sign in to access your orders, wishlist and exclusive Triple Tee
+              deals.
+            </p>
+            <div class="socbtns">
+              <button class="socbtn">🌐 Google</button>
+              <button class="socbtn">📘 Facebook</button>
+              <button class="socbtn">🍎 Apple</button>
+            </div>
+            <div class="divider"><span>or sign in with email</span></div>
+            <form id="lf" onsubmit="doLogin(event)">
+              <div class="fg">
+                <label class="fl">Email or Phone</label>
+                <input
+                  class="fi"
+                  type="text"
+                  id="le"
+                  placeholder="you@email.com or 0700000000"
+                />
+                <div class="emsg" id="lee">
+                  Please enter a valid email or phone number.
+                </div>
+              </div>
+              <div class="fg">
+                <label class="fl">Password</label>
+                <div class="pwrap">
+                  <input
+                    class="fi"
+                    type="password"
+                    id="lp"
+                    placeholder="Enter your password"
+                  />
+                  <button type="button" class="ptog" onclick="tpw('lp', this)">
+                    👁️
+                  </button>
+                </div>
+                <div class="emsg" id="lpe">
+                  Password must be at least 6 characters.
+                </div>
+              </div>
+              <div class="flink"><a href="#">Forgot password?</a></div>
+              <div class="fcheck">
+                <input type="checkbox" id="rem" /><label for="rem"
+                  >Keep me signed in on this device</label
+                >
+              </div>
+              <button type="submit" class="subbtn">
+                Sign In to Triple Tee
+              </button>
+              <div style="text-align: center; font-size: 12px; color: var(--G)">
+                New here?
+                <a
+                  href="#"
+                  onclick="sw('register')"
+                  style="
+                    color: var(--O);
+                    font-weight: 700;
+                    text-decoration: none;
+                  "
+                  >Create an account</a
+                >
+              </div>
+            </form>
+            <div class="succ" id="ls">
+              <div class="si">✅</div>
+              <h3>Welcome Back!</h3>
+              <p>
+                You're signed in successfully.<br />Ready to shop the latest
+                men's fashion?
+              </p>
+              <a href="index.html">Continue Shopping</a>
+            </div>
+          </div>
+
+          <div class="apanel" id="pr">
+            <h2 class="ftitle">Join Triple Tee</h2>
+            <p class="fsub">
+              Create your free account and get <strong>KSh 500 off</strong> your
+              first order!
+            </p>
+            <form id="rf" onsubmit="doReg(event)">
+              <div class="frow">
+                <div class="fg">
+                  <label class="fl">First Name</label
+                  ><input
+                    class="fi"
+                    type="text"
+                    id="rfn"
+                    placeholder="Mustafa"
+                  />
+                  <div class="emsg" id="rfne">Required.</div>
+                </div>
+                <div class="fg">
+                  <label class="fl">Last Name</label
+                  ><input class="fi" type="text" id="rln" placeholder="Ali" />
+                  <div class="emsg" id="rlne">Required.</div>
+                </div>
+              </div>
+              <div class="fg">
+                <label class="fl">Email Address</label>
+                <input
+                  class="fi"
+                  type="email"
+                  id="re"
+                  placeholder="you@email.com"
+                />
+                <div class="emsg" id="ree">Enter a valid email address.</div>
+              </div>
+              <div class="fg">
+                <label class="fl">Phone (M-Pesa)</label>
+                <input
+                  class="fi"
+                  type="tel"
+                  id="rph"
+                  placeholder="+254 700 000 000"
+                />
+              </div>
+              <div class="fg">
+                <label class="fl">Delivery Location</label>
+                <select class="fi">
+                  <option>Nairobi CBD</option>
+                  <option>Westlands</option>
+                  <option>Kilimani</option>
+                  <option>Karen</option>
+                  <option>Mombasa</option>
+                  <option>Kisumu</option>
+                  <option>Nakuru</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label class="fl">Password</label>
+                <div class="pwrap">
+                  <input
+                    class="fi"
+                    type="password"
+                    id="rp"
+                    placeholder="Min 8 characters"
+                    oninput="chStr(this.value)"
+                  />
+                  <button type="button" class="ptog" onclick="tpw('rp', this)">
+                    👁️
+                  </button>
+                </div>
+                <div class="sbar">
+                  <div class="sseg" id="s1"></div>
+                  <div class="sseg" id="s2"></div>
+                  <div class="sseg" id="s3"></div>
+                  <div class="sseg" id="s4"></div>
+                </div>
+                <div class="slbl" id="slbl">Enter a password</div>
+                <div class="emsg" id="rpe">
+                  Password must be at least 8 characters.
+                </div>
+              </div>
+              <div class="fg">
+                <label class="fl">Confirm Password</label>
+                <div class="pwrap">
+                  <input
+                    class="fi"
+                    type="password"
+                    id="rp2"
+                    placeholder="Repeat password"
+                  />
+                  <button type="button" class="ptog" onclick="tpw('rp2', this)">
+                    👁️
+                  </button>
+                </div>
+                <div class="emsg" id="rp2e">Passwords do not match.</div>
+              </div>
+              <div class="fcheck">
+                <input type="checkbox" id="trm" required /><label for="trm"
+                  >I agree to the <a href="#">Terms</a> and
+                  <a href="#">Privacy Policy</a></label
+                >
+              </div>
+              <div class="fcheck">
+                <input type="checkbox" id="mkt" checked /><label for="mkt"
+                  >Send me deals, new arrivals & style tips</label
+                >
+              </div>
+              <button type="submit" class="subbtn">
+                🎉 Create Account — Get KSh 500 Off!
+              </button>
+            </form>
+            <div class="succ" id="rs">
+              <div class="si">🎉</div>
+              <h3>Account Created!</h3>
+              <p>
+                Welcome to Triple Tee! Check your email for your<br /><strong
+                  >KSh 500 welcome voucher.</strong
+                ><br />Code: <strong style="color: var(--O)">WELCOME500</strong>
+              </p>
+              <a href="index.html">Start Shopping</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © 2025 Triple Tee · Mustafa Ali Haji ·
+      <a href="tel:+254721501036">+254 721 501 036</a> ·
+      <a href="mailto:mustafaalihajji43@gmail.com"
+        >mustafaalihajji43@gmail.com</a
+      >
+      <br /><a href="index.html">Home</a><a href="products.html">Shop</a
+      ><a href="cart.html">Cart</a>
+    </footer>
+
+    <script>
+      function sw(t) {
+        document
+          .querySelectorAll(".atab")
+          .forEach((b, i) =>
+            b.classList.toggle(
+              "on",
+              (i === 0 && t === "login") || (i === 1 && t === "register"),
+            ),
+          );
+        document
+          .querySelectorAll(".apanel")
+          .forEach((p) => p.classList.remove("on"));
+        document.getElementById("p" + t[0]).classList.add("on");
+      }
+      function tpw(id, btn) {
+        const i = document.getElementById(id);
+        i.type = i.type === "password" ? "text" : "password";
+        btn.textContent = i.type === "password" ? "👁️" : "🙈";
+      }
+      function chStr(v) {
+        let s = 0;
+        if (v.length >= 8) s++;
+        if (/[A-Z]/.test(v)) s++;
+        if (/[0-9]/.test(v)) s++;
+        if (/[^A-Za-z0-9]/.test(v)) s++;
+        const c = ["", "#E31837", "#FF8C00", "#f1c40f", "#00A550"];
+        const l = ["Enter a password", "Weak", "Fair", "Good", "Strong ✓"];
+        for (let i = 1; i <= 4; i++)
+          document.getElementById("s" + i).style.background =
+            i <= s ? c[s] : "#eee";
+        const lb = document.getElementById("slbl");
+        lb.textContent = l[s];
+        lb.style.color = c[s] || "#888";
+      }
+      function se(id, show) {
+        document.getElementById(id).classList.toggle("on", show);
+      }
+      function doLogin(e) {
+        e.preventDefault();
+        const em = document.getElementById("le").value;
+        const pw = document.getElementById("lp").value;
+        let ok = true;
+        if (!em || em.length < 5) {
+          se("lee", true);
+          ok = false;
+        } else se("lee", false);
+        if (pw.length < 6) {
+          se("lpe", true);
+          ok = false;
+        } else se("lpe", false);
+        if (ok) {
+          document.getElementById("lf").style.display = "none";
+          document.getElementById("ls").classList.add("on");
+        }
+      }
+      function doReg(e) {
+        e.preventDefault();
+        const fn = document.getElementById("rfn").value;
+        const ln = document.getElementById("rln").value;
+        const em = document.getElementById("re").value;
+        const pw = document.getElementById("rp").value;
+        const p2 = document.getElementById("rp2").value;
+        let ok = true;
+        if (!fn) {
+          se("rfne", true);
+          ok = false;
+        } else se("rfne", false);
+        if (!ln) {
+          se("rlne", true);
+          ok = false;
+        } else se("rlne", false);
+        if (!em || !/\S+@\S+\.\S+/.test(em)) {
+          se("ree", true);
+          ok = false;
+        } else se("ree", false);
+        if (pw.length < 8) {
+          se("rpe", true);
+          ok = false;
+        } else se("rpe", false);
+        if (pw !== p2) {
+          se("rp2e", true);
+          ok = false;
+        } else se("rp2e", false);
+        if (ok) {
+          document.getElementById("rf").style.display = "none";
+          document.getElementById("rs").classList.add("on");
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart — Triple Tee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --O: #ff8c00;
+        --Od: #e07000;
+        --D: #1a1a1a;
+        --D2: #232323;
+        --D3: #2e2e2e;
+        --W: #ffffff;
+        --F: #f3f3f3;
+        --G: #888;
+        --Gn: #00a550;
+        --R: #e31837;
+        --B: #146eb4;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--F);
+        color: var(--D);
+      }
+      .tb {
+        background: var(--D2);
+        padding: 6px 24px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #ccc;
+      }
+      .tb a {
+        color: #ccc;
+        text-decoration: none;
+        margin-left: 14px;
+      }
+      .tb a:hover {
+        color: var(--O);
+      }
+      .nav {
+        background: var(--D);
+        padding: 10px 24px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .logo img {
+        height: 44px;
+        width: auto;
+        object-fit: contain;
+      }
+      .logo-text {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 34px;
+        color: var(--O);
+        letter-spacing: 3px;
+      }
+      .logo-text em {
+        color: var(--W);
+        font-style: normal;
+      }
+      .searchbox {
+        flex: 1;
+        display: flex;
+        max-width: 600px;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .searchbox input {
+        flex: 1;
+        padding: 11px 14px;
+        border: none;
+        font-size: 13px;
+        font-family: "Poppins", sans-serif;
+        outline: none;
+      }
+      .searchbox button {
+        background: var(--O);
+        border: none;
+        padding: 0 20px;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .navr {
+        display: flex;
+        gap: 6px;
+        margin-left: auto;
+      }
+      .ni {
+        display: flex;
+        flex-direction: column;
+        color: var(--W);
+        font-size: 12px;
+        padding: 5px 9px;
+        border: 1px solid transparent;
+        border-radius: 2px;
+        text-decoration: none;
+        white-space: nowrap;
+        line-height: 1.5;
+      }
+      .ni:hover {
+        border-color: var(--W);
+      }
+      .ni small {
+        color: #bbb;
+        font-size: 11px;
+      }
+      .ni b {
+        font-size: 13px;
+      }
+      .cartni {
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+      }
+      .cartni .cc {
+        color: var(--O);
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .crumb {
+        background: var(--W);
+        padding: 8px 24px;
+        font-size: 12px;
+        color: var(--G);
+        border-bottom: 1px solid #eee;
+      }
+      .crumb a {
+        color: var(--B);
+        text-decoration: none;
+      }
+      .steps {
+        background: var(--W);
+        padding: 14px 24px;
+        display: flex;
+        justify-content: center;
+        border-bottom: 1px solid #eee;
+      }
+      .steprow {
+        display: flex;
+        align-items: center;
+        max-width: 580px;
+        width: 100%;
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+      }
+      .sc {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .step.on .sc {
+        background: var(--O);
+        color: #000;
+      }
+      .step.off .sc {
+        background: #ddd;
+        color: var(--G);
+      }
+      .sl {
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .step.on .sl {
+        color: var(--O);
+      }
+      .step.off .sl {
+        color: var(--G);
+      }
+      .sline {
+        flex: 1;
+        height: 2px;
+        background: #eee;
+        margin: 0 8px;
+      }
+      .clayout {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 14px;
+        padding: 14px 24px;
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+      .cbox {
+        background: var(--W);
+        padding: 16px;
+        border: 1px solid #eee;
+        border-radius: 3px;
+      }
+      .cbox h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+      }
+      .ict {
+        font-size: 13px;
+        color: var(--G);
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #eee;
+      }
+      .citem {
+        display: grid;
+        grid-template-columns: 90px 1fr auto;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid #f0f0f0;
+        align-items: start;
+      }
+      .cimg {
+        width: 90px;
+        height: 90px;
+        background: var(--F);
+        overflow: hidden;
+        border-radius: 2px;
+      }
+      .cimg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cd h4 {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      .cd .cbrand {
+        font-size: 10px;
+        color: var(--G);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 5px;
+      }
+      .cd .cattrs {
+        font-size: 11px;
+        color: #555;
+        margin-bottom: 6px;
+        line-height: 1.8;
+      }
+      .cd .cdel {
+        font-size: 11px;
+        color: var(--Gn);
+        font-weight: 500;
+      }
+      .ccontrols {
+        display: flex;
+        gap: 7px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .qwrap {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .qb {
+        width: 30px;
+        height: 30px;
+        background: var(--F);
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      .qb:hover {
+        background: var(--O);
+      }
+      .qn {
+        width: 36px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 600;
+        border-left: 1px solid #ddd;
+        border-right: 1px solid #ddd;
+      }
+      .iab {
+        padding: 5px 12px;
+        font-size: 11px;
+        font-family: "Poppins", sans-serif;
+        border: 1px solid #ddd;
+        background: var(--W);
+        cursor: pointer;
+        border-radius: 2px;
+        transition: all 0.2s;
+      }
+      .iab:hover {
+        border-color: var(--O);
+        color: var(--O);
+      }
+      .iab.del:hover {
+        border-color: var(--R);
+        color: var(--R);
+      }
+      .cprice {
+        text-align: right;
+        min-width: 90px;
+      }
+      .cpnow {
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .cpold {
+        font-size: 11px;
+        color: var(--G);
+        text-decoration: line-through;
+        margin-top: 2px;
+      }
+      .courow {
+        display: flex;
+        margin-top: 14px;
+      }
+      .couin {
+        flex: 1;
+        padding: 11px 13px;
+        border: 1px solid #ddd;
+        border-right: none;
+        font-family: "Poppins", sans-serif;
+        font-size: 12px;
+        outline: none;
+      }
+      .couin:focus {
+        border-color: var(--O);
+      }
+      .coubtn {
+        padding: 11px 18px;
+        background: var(--O);
+        border: none;
+        color: #000;
+        font-size: 11px;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .coubtn:hover {
+        background: var(--Od);
+      }
+      .coumsg {
+        font-size: 12px;
+        margin-top: 7px;
+        display: none;
+      }
+      .coumsg.ok {
+        display: block;
+        color: var(--Gn);
+      }
+      .coumsg.err {
+        display: block;
+        color: var(--R);
+      }
+      .sumbox {
+        background: var(--W);
+        padding: 16px;
+        border: 1px solid #eee;
+        border-radius: 3px;
+        position: sticky;
+        top: 80px;
+      }
+      .sumbox h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 22px;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+      }
+      .sumrow {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 13px;
+      }
+      .sumrow span:first-child {
+        color: #555;
+      }
+      .sumrow span:last-child {
+        font-weight: 600;
+      }
+      .sumrow.disc span:last-child {
+        color: var(--R);
+      }
+      .sumrow.free span:last-child {
+        color: var(--Gn);
+      }
+      .sumdiv {
+        height: 1px;
+        background: #eee;
+        margin: 12px 0;
+      }
+      .sumtotal {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 4px;
+      }
+      .sumtotal span:first-child {
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .sumtotal span:last-child {
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .sumvat {
+        font-size: 11px;
+        color: var(--G);
+        margin-bottom: 18px;
+      }
+      .cobtn {
+        width: 100%;
+        padding: 15px;
+        background: var(--O);
+        border: none;
+        color: #000;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        text-transform: uppercase;
+        cursor: pointer;
+        margin-bottom: 8px;
+        border-radius: 2px;
+      }
+      .cobtn:hover {
+        background: var(--Od);
+      }
+      .mpbtn {
+        width: 100%;
+        padding: 13px;
+        background: var(--Gn);
+        border: none;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        text-transform: uppercase;
+        cursor: pointer;
+        margin-bottom: 8px;
+        border-radius: 2px;
+      }
+      .codb {
+        width: 100%;
+        padding: 11px;
+        background: none;
+        border: 1px solid #ddd;
+        font-size: 12px;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        margin-bottom: 14px;
+        border-radius: 2px;
+      }
+      .codb:hover {
+        border-color: var(--O);
+        color: var(--O);
+      }
+      .secnote {
+        text-align: center;
+        font-size: 11px;
+        color: var(--G);
+        margin-bottom: 14px;
+      }
+      .trustrow {
+        display: flex;
+        justify-content: space-around;
+        padding-top: 12px;
+        border-top: 1px solid #eee;
+      }
+      .tr2 {
+        text-align: center;
+        font-size: 11px;
+        color: #555;
+      }
+      .tr2 span {
+        display: block;
+        font-size: 18px;
+        margin-bottom: 3px;
+      }
+      .empty {
+        text-align: center;
+        padding: 60px 20px;
+      }
+      .empty .ei {
+        font-size: 72px;
+        margin-bottom: 14px;
+      }
+      .empty h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .empty p {
+        font-size: 13px;
+        color: var(--G);
+        margin-bottom: 20px;
+      }
+      .empty a {
+        display: inline-block;
+        padding: 12px 28px;
+        background: var(--O);
+        color: #000;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        border-radius: 2px;
+      }
+      .recosec {
+        background: var(--W);
+        padding: 18px 24px;
+        margin: 0 24px 20px;
+        border: 1px solid #eee;
+        border-radius: 3px;
+      }
+      .recosec h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 22px;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+      }
+      .recogrid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+      }
+      .recocard {
+        border: 1px solid #eee;
+        border-radius: 3px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: box-shadow 0.2s;
+      }
+      .recocard:hover {
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+      }
+      .riimg {
+        aspect-ratio: 1;
+        background: var(--F);
+        overflow: hidden;
+      }
+      .riimg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .ribody {
+        padding: 8px;
+      }
+      .riname {
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 3px;
+      }
+      .riprice {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--O);
+        margin-bottom: 6px;
+      }
+      .riadd {
+        width: 100%;
+        padding: 7px;
+        background: var(--O);
+        border: none;
+        font-size: 11px;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+      }
+      .riadd:hover {
+        background: var(--Od);
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: var(--D);
+        color: var(--W);
+        padding: 13px 20px;
+        font-size: 13px;
+        border-left: 4px solid var(--O);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+        transform: translateY(80px);
+        opacity: 0;
+        transition: all 0.35s;
+        z-index: 9999;
+        border-radius: 2px;
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      footer {
+        background: var(--D);
+        color: #666;
+        text-align: center;
+        padding: 18px;
+        font-size: 12px;
+        border-top: 3px solid var(--O);
+      }
+      footer a {
+        color: #666;
+        text-decoration: none;
+        margin: 0 10px;
+      }
+      footer a:hover {
+        color: var(--O);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tb">
+      <span
+        >📍 <strong style="color: #fff">Nairobi, Kenya</strong> &nbsp;|&nbsp;
+        <a href="tel:+254721501036">📞 +254 721 501 036</a></span
+      >
+      <div>
+        <a href="index.html">Home</a><a href="#">Track Order</a
+        ><a href="#">Help</a>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html" class="logo">
+        <img
+          src="images/logo.jpg"
+          alt="Triple Tee"
+          onerror="
+            this.style.display = 'none';
+            this.nextElementSibling.style.display = 'block';
+          "
+        />
+        <span class="logo-text" style="display: none">Triple<em>Tee</em></span>
+      </a>
+      <div class="searchbox">
+        <input type="text" placeholder="Search Triple Tee..." />
+        <button>🔍</button>
+      </div>
+      <div class="navr">
+        <a href="login.html" class="ni"
+          ><small>Hello, Sign in</small><b>Account ▾</b></a
+        >
+        <a href="cart.html" class="ni cartni"
+          ><span>🛒</span><span class="cc" id="cc">0</span><b>Cart</b></a
+        >
+      </div>
+    </nav>
+
+    <div class="crumb"><a href="index.html">Home</a> › Shopping Cart</div>
+
+    <div class="steps">
+      <div class="steprow">
+        <div class="step on">
+          <div class="sc">1</div>
+          <span class="sl">Cart</span>
+        </div>
+        <div class="sline"></div>
+        <div class="step off">
+          <div class="sc">2</div>
+          <span class="sl">Shipping</span>
+        </div>
+        <div class="sline"></div>
+        <div class="step off">
+          <div class="sc">3</div>
+          <span class="sl">Payment</span>
+        </div>
+        <div class="sline"></div>
+        <div class="step off">
+          <div class="sc">4</div>
+          <span class="sl">Confirm</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="clayout">
+      <div>
+        <div class="cbox">
+          <h2>Shopping Cart</h2>
+          <div class="ict" id="ict">0 items</div>
+          <div id="citems"></div>
+          <div
+            style="
+              margin-top: 14px;
+              padding-top: 12px;
+              border-top: 1px solid #eee;
+            "
+          >
+            <div class="courow">
+              <input
+                class="couin"
+                type="text"
+                id="coup"
+                placeholder="Promo code? Try: TRIPLE20 or SAVE10"
+              />
+              <button class="coubtn" onclick="applyCoup()">Apply</button>
+            </div>
+            <div class="coumsg" id="coumsg"></div>
+          </div>
+          <div style="text-align: right; margin-top: 14px; font-size: 14px">
+            Subtotal (<span id="stq">0</span> items):
+            <strong style="font-size: 20px; color: var(--O)" id="stamt"
+              >KSh 0</strong
+            >
+          </div>
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+          "
+        >
+          <a
+            href="products.html"
+            style="font-size: 13px; color: var(--B); text-decoration: none"
+            >← Continue Shopping</a
+          >
+          <button
+            onclick="clearCart()"
+            style="
+              background: none;
+              border: none;
+              color: var(--R);
+              font-size: 13px;
+              cursor: pointer;
+              font-family: &quot;Poppins&quot;, sans-serif;
+            "
+          >
+            🗑 Clear Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="sumbox">
+        <h3>Order Summary</h3>
+        <div class="sumrow">
+          <span>Subtotal</span><span id="ssub">KSh 0</span>
+        </div>
+        <div class="sumrow free">
+          <span>Delivery</span><span id="sdel">Free</span>
+        </div>
+        <div class="sumrow">
+          <span>VAT (16%)</span><span id="svat">KSh 0</span>
+        </div>
+        <div class="sumrow disc" id="discrow" style="display: none">
+          <span>Discount</span><span id="sdisc">-KSh 0</span>
+        </div>
+        <div class="sumdiv"></div>
+        <div class="sumtotal">
+          <span>Total</span><span id="stot">KSh 0</span>
+        </div>
+        <div class="sumvat">Inclusive of all taxes</div>
+        <button class="cobtn" onclick="checkout()">
+          Proceed to Checkout →
+        </button>
+        <button
+          class="mpbtn"
+          onclick="toast('📱 M-Pesa checkout coming soon!')"
+        >
+          📱 Pay with M-Pesa
+        </button>
+        <button class="codb" onclick="toast('📦 Cash on Delivery selected!')">
+          📦 Cash on Delivery
+        </button>
+        <div class="secnote">🔒 Secure & Encrypted Checkout</div>
+        <div class="trustrow">
+          <div class="tr2"><span>🔄</span>30-Day Returns</div>
+          <div class="tr2"><span>🚚</span>Fast Delivery</div>
+          <div class="tr2"><span>✅</span>Authentic</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recosec">
+      <h3>Customers Also Bought</h3>
+      <div class="recogrid" id="recogrid"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <footer>
+      © 2025 <strong style="color: var(--O)">Triple Tee</strong> · Mustafa Ali
+      Haji · Nairobi, Kenya &nbsp;|&nbsp; <a href="index.html">Home</a
+      ><a href="products.html">Shop</a><a href="login.html">Account</a>
+    </footer>
+
+    <script>
+      let cart = [],
+        disc = 0;
+      const RECO = [
+        {
+          id: 5,
+          name: "Polo Shirt",
+          brand: "TripleTee",
+          price: 1900,
+          img: "images/shirt2.jpg",
+        },
+        {
+          id: 13,
+          name: "Striped T-Shirt",
+          brand: "TripleTee",
+          price: 1500,
+          img: "images/shirt4.jpg",
+        },
+        {
+          id: 9,
+          name: "Linen Shirt",
+          brand: "TripleTee",
+          price: 2400,
+          img: "images/shirt3.jpg",
+        },
+        {
+          id: 6,
+          name: "Cargo Trousers",
+          brand: "Urban Edge",
+          price: 3800,
+          img: "images/trouser2.jpg",
+        },
+        {
+          id: 15,
+          name: "Canvas Sneakers",
+          brand: "StepUp Co.",
+          price: 3100,
+          img: "images/shoe4.jpg",
+        },
+      ];
+      function toast(m) {
+        const t = document.getElementById("toast");
+        t.textContent = m;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2600);
+      }
+      function loadCart() {
+        try {
+          cart = JSON.parse(localStorage.getItem("ttCart")) || [];
+        } catch (e) {
+          cart = [];
+        }
+        render();
+        renderReco();
+      }
+      function saveCart() {
+        localStorage.setItem("ttCart", JSON.stringify(cart));
+        render();
+      }
+      function updCC() {
+        document.getElementById("cc").textContent = cart.reduce(
+          (a, i) => a + i.qty,
+          0,
+        );
+      }
+      function chQty(id, d) {
+        const item = cart.find((i) => i.id === id);
+        if (!item) return;
+        item.qty = Math.max(1, item.qty + d);
+        saveCart();
+      }
+      function remove(id) {
+        cart = cart.filter((i) => i.id !== id);
+        saveCart();
+        toast("🗑 Item removed");
+      }
+      function clearCart() {
+        if (!confirm("Clear all items?")) return;
+        cart = [];
+        saveCart();
+        toast("Cart cleared");
+      }
+      function render() {
+        updCC();
+        const qty = cart.reduce((a, i) => a + i.qty, 0);
+        document.getElementById("ict").textContent =
+          qty + " item" + (qty !== 1 ? "s" : "") + " in your cart";
+        const box = document.getElementById("citems");
+        if (cart.length === 0) {
+          box.innerHTML = `<div class="empty"><div class="ei">🛒</div><h3>Your Cart is Empty</h3><p>You haven't added anything yet.</p><a href="products.html">Shop Men's Wear</a></div>`;
+          updSummary();
+          return;
+        }
+        box.innerHTML = cart
+          .map(
+            (item) => `
+    <div class="citem">
+      <div class="cimg"><img src="${item.img}" alt="${item.name}"/></div>
+      <div class="cd">
+        <h4>${item.name}</h4>
+        <div class="cbrand">${item.brand}</div>
+        <div class="cattrs">Size: M &nbsp;|&nbsp; Color: Black &nbsp;|&nbsp; SKU: TT-${String(item.id).padStart(4, "0")}</div>
+        <div class="cdel">✓ Free delivery above KSh 2,000 · Ships from Nairobi</div>
+        <div class="ccontrols">
+          <div class="qwrap">
+            <button class="qb" onclick="chQty(${item.id},-1)">−</button>
+            <div class="qn">${item.qty}</div>
+            <button class="qb" onclick="chQty(${item.id},1)">+</button>
+          </div>
+          <button class="iab del" onclick="remove(${item.id})">🗑 Remove</button>
+          <button class="iab" onclick="toast('❤️ Saved to wishlist!')">♡ Save</button>
+        </div>
+      </div>
+      <div class="cprice">
+        <div class="cpnow">KSh ${(item.price * item.qty).toLocaleString()}</div>
+        <div style="font-size:10px;color:var(--G);margin-top:3px">KSh ${item.price.toLocaleString()} each</div>
+        ${item.old ? `<div class="cpold">KSh ${(item.old * item.qty).toLocaleString()}</div>` : ""}</div>
+    </div>`,
+          )
+          .join("");
+        updSummary();
+      }
+      function updSummary() {
+        const sub = cart.reduce((a, i) => a + i.price * i.qty, 0);
+        const del = sub >= 2000 ? 0 : 200;
+        const d = Math.round((sub * disc) / 100);
+        const vat = Math.round((sub - d) * 0.16);
+        const tot = sub + del - d + vat;
+        const qty = cart.reduce((a, i) => a + i.qty, 0);
+        document.getElementById("stq").textContent = qty;
+        document.getElementById("stamt").textContent =
+          "KSh " + sub.toLocaleString();
+        document.getElementById("ssub").textContent =
+          "KSh " + sub.toLocaleString();
+        document.getElementById("sdel").textContent =
+          del === 0 ? "Free ✓" : "KSh " + del;
+        document.getElementById("svat").textContent =
+          "KSh " + vat.toLocaleString();
+        document.getElementById("stot").textContent =
+          "KSh " + tot.toLocaleString();
+        if (disc > 0) {
+          document.getElementById("discrow").style.display = "flex";
+          document.getElementById("sdisc").textContent =
+            "-KSh " + d.toLocaleString();
+        }
+      }
+      function applyCoup() {
+        const code = document.getElementById("coup").value.trim().toUpperCase();
+        const msg = document.getElementById("coumsg");
+        if (code === "TRIPLE20") {
+          disc = 20;
+          msg.className = "coumsg ok";
+          msg.textContent = "✓ TRIPLE20 applied! 20% discount added.";
+          updSummary();
+        } else if (code === "SAVE10") {
+          disc = 10;
+          msg.className = "coumsg ok";
+          msg.textContent = "✓ SAVE10 applied! 10% discount added.";
+          updSummary();
+        } else {
+          msg.className = "coumsg err";
+          msg.textContent = "✗ Invalid code. Try TRIPLE20 or SAVE10";
+        }
+      }
+      function checkout() {
+        if (cart.length === 0) {
+          toast("⚠️ Your cart is empty!");
+          return;
+        }
+        toast("🎉 Proceeding to checkout...");
+      }
+      function renderReco() {
+        document.getElementById("recogrid").innerHTML = RECO.map(
+          (p) => `
+    <div class="recocard">
+      <div class="riimg"><img src="${p.img}" alt="${p.name}"/></div>
+      <div class="ribody">
+        <div class="riname">${p.name}</div>
+        <div class="riprice">KSh ${p.price.toLocaleString()}</div>
+        <button class="riadd" onclick="addReco(${p.id})">+ Add</button>
+      </div>
+    </div>`,
+        ).join("");
+      }
+      function addReco(id) {
+        const p = RECO.find((x) => x.id === id);
+        if (!p) return;
+        const e = cart.find((x) => x.id === id);
+        if (e) e.qty++;
+        else cart.push({ ...p, qty: 1 });
+        saveCart();
+        toast("✓ " + p.name + " added!");
+      }
+      loadCart();
+    </script>
+  </body>
+</html>
